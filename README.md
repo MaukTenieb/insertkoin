@@ -30,7 +30,7 @@ Insert Koin is a network of Kaves: places of the Korhogo world, the world of the
     - [SkopoRhogo](https://mauktenieb.github.io/insertkoin/skoporhogo/): the Korhogo Fauna live in an isometric motel room.
   - [FaunEye](https://mauktenieb.github.io/insertkoin/fauneye/): the suite of machines.
     - TVCR, the television of the room.
-    - [Kamera](https://mauktenieb.github.io/insertkoin/kamera/) / [Kamescope](https://mauktenieb.github.io/insertkoin/kamescope/) / [Kamcorder](https://mauktenieb.github.io/insertkoin/kamcorder/) / [VCR](https://mauktenieb.github.io/insertkoin/vcr/) / [KamOrhogo](https://mauktenieb.github.io/insertkoin/kamorhogo/) / [KeremaKam](https://mauktenieb.github.io/insertkoin/keremakam/): the camera and sound recorder, with 1,998 looks from 2010s photo apps.
+    - [Kamera](https://mauktenieb.github.io/insertkoin/kamera/) / [Kamescope](https://mauktenieb.github.io/insertkoin/kamescope/) / [Kamcorder](https://mauktenieb.github.io/insertkoin/kamcorder/) / [KamOrhogo](https://mauktenieb.github.io/insertkoin/kamorhogo/) / [KeremaKam](https://mauktenieb.github.io/insertkoin/keremakam/): the camera and sound recorder, with 1,998 looks from 2010s photo apps. [VCR](https://mauktenieb.github.io/insertkoin/vcr/) opens either this camera or the TV of the room, drawn at random.
     - [Musik](https://mauktenieb.github.io/insertkoin/musik/) / [Zene](https://mauktenieb.github.io/insertkoin/zene/): a sequencer of 15 to 21 steps, the Masks as figurines on a walnut bench, a turntable for sound and video.
     - [StudioRhogo](https://mauktenieb.github.io/studio/): a 32-track studio that syncs a film to the music.
     - [BakuBook](https://mauktenieb.github.io/insertkoin/bakubook/): a reader: alchemy classics, Internet Archive, Gutenberg, Wikisource, the Korhogo Diary.
@@ -47,32 +47,38 @@ Insert Koin is a network of Kaves: places of the Korhogo world, the world of the
 - BakuBoom: the Branobel dynamite on every bar.
 - [Katabase](https://mauktenieb.github.io/katabase/) / [Burrows](https://mauktenieb.github.io/burrows/): the presentation of Mauk Tenieb and the Korhogo world: the Korhogo Fauna, aka Hordalék or the Masks, their albums and clips.
 
-## The arcade
+## A visit
 
-The home screen is the motel painting, then the cabinets. Every visit draws its own arrangement: Reporhogo, Bio, Burrows, Faunarratik and Erratik stand either as big cabinets or as small chips under them, and the rows always come out full.
+The address opens KorhogOS, the desktop of the motel, in one of four period skins (Windows 95, Mac OS 8, Raspberry Pi, CDE). Its icons lead to the places of the motel: Arkade, the TV of the room, the Video Kave, the Desk and the wiki. A deep link (`?p=<program>`, `?hall=1`, `?kap=1`) goes straight to the cabinet; so do search engines and other robots.
 
-| Cabinet | What it is |
+## Arkade, the cabinet
+
+At rest, the screen of the cabinet shows SkopoRhogo live. The console holds three group keys (KorhoGame, FaunEye, SurFauna), the Katabatik die, the 3615 key, the joystick and the BC, TL and IG buttons. The Mauk Tenieb plate opens the bio, the Burrows band opens Katabase, the Lore sticker opens the Substack. A key zooms the camera onto the screen and opens the program there; the roof folds, and its controls come down under the screen.
+
+| Program | What it is |
 |---|---|
 | **Korong!** | Air-puck against the eighteen Masks of the Fauna, in the tradition of Shufflepuck Café (Brøderbund, 1988). |
-| **Fauna Chess** | Fairy chess against the Fauna. |
-| **Erratik** | The memory game. |
+| **Fauna Chess** | Fairy chess against the Fauna: zero pawns, zero knights, one special piece a side (Grand Colonel, Malika); taking the king wins. |
 | **Faunarratik** | A tale built with the Masks. Every block of a Mask's sheet (portrait, stats, formula, appearance, faction, masks, motto, profile, powers, Maskomatics, hexagram, mini-stories, Krewsmatics) is a card to pick; the text blocks lie face down, a tap turns one over and takes it, up to three, and the Mask changes expression. *Show all* turns every card over. *Let the Kerema wrap it* saves the tale as a text file. English only. |
-| **Katabatik** | A die is thrown on the cabinet: Konnect4, Sampler, Akasztófa (the Hungarian hangman, on a Hungarian keyboard; a vowel counts with its accents or bare; a win brings a short unsigned quotation to guess), Mastermind or FaunInvaders (the 18 Masks march and drop bombs; each Mask throws in its own way, after its character: Ts'ui Pên's bomb forks into two paths, one real; Honey Buzzard's stops in mid-air and comes back lower; Hátra Lövés's comes back from the ground; Maiden Call's comes to the player who comes to it; `?fi=classic` in the address brings back the throws of the first version). |
+| **FaunInvaders** | The 18 Masks march and drop bombs; each Mask throws in its own way, after its character: Ts'ui Pên's bomb forks into two paths, one real; Honey Buzzard's stops in mid-air and comes back lower; Hátra Lövés's comes back from the ground; Maiden Call's comes to the player who comes to it. A cleared wave is a win. `?fi=classic` in the address brings back the throws of the first version. |
+| **Katabatik** | The die on the console picks a mini-game, each time another one than the last: Konnect4 (against a Mask), Akasztófa (the Hungarian hangman, on a Hungarian keyboard; a vowel counts with its accents or bare; a win brings a few lines of József Attila or a short unsigned quotation to guess), MaskerMind (every peg a Mask, three levels) or Erratik (the memory game, 6 to 18 pairs). |
+| **TVCR** | A television on a tape deck: Motel Sound, the CURATORS tapes and your own YouTube tapes. |
+| **Kamera** | The camera and sound recorder (FotoFauna): photo, video and sound, 2K effekts from 44 photo apps, in 13 families. |
+| **Musik** | A sequencer of 15 to 21 steps, the Masks as figurines on a walnut bench, pads, and a turntable for sound and video. |
+| **StudioRhogo** | A 32-track studio that syncs a film to the music. |
+| **BakuBook** | A reader: alchemy classics, Internet Archive, Gutenberg, Wikisource, the Korhogo Diary. |
 | **3615** | The MiniTale: https://mauktenieb.github.io/3615/ |
-| **VHS** | A television on a tape deck: Motel Sound and your own YouTube tapes. |
-| **FotoFauna** | The photo editor: takes or opens a photo and applies 2K effekts from 44 photo apps, in 13 families. |
+| **Reporhogo** | Searches forty-one code forges for a topic and collects the URLs of the repositories it finds. |
 | **FaunaTor** | Opens web pages and v3 .onion sites through Tor clients that run in the page. |
-| **SkopoRhogo** | The Fauna in an isometric hotel room. |
-| **Reporhogo** | Reporhogo searches forty-one code forges for a topic and collects the URLs of the repositories it finds. |
-| Bio · Burrows · Lore · TL · IG | Mauk Tenieb on GitHub · Korhogo Fauna (katabase) · the Substack · the Threadless store · Instagram. |
+| Bio · Burrows · Lore · TL · IG | Mauk Tenieb · Korhogo Fauna (katabase) · the Substack · the Threadless store · Instagram. |
 
-Always there, on every screen: **Motel Sound** (the Korhogo jukebox, open to every visitor), **Kapture** (camera and microphone recorder), **Baku Boom** (back to the menu), **FX** on/off (remembered), **FR/EN**.
+Inside a program, the foot of the screen keeps **Motel Sound**, **PL** (the list of its 99 tracks), **Kapture** (screen capture or camera), the microphone (Kamera in sound mode), **Immersion** (full screen) and **Baku Boom**. Dots under the screen lead to the other programs of the group; a swipe from the edge of the screen, a tap on that edge, or Page Up and Page Down move to the next one, with a burst of snow. Baku Boom tilts the cabinet: it rocks on its feet, the tube dies to a dot, and the cabinet comes back to rest.
 
-### The home screen
-The painting takes the visitor's hour (bluish night, pink dawn, orange evening). The television flickers and changes channel in the snow; some visits bring a storm behind the window, with thunder when FX are on; Plague of Justinian's cloud rumbles; the scarab breathes; Aube's hands glint pink, Maiden Call's telephone blue, Auvergne's eyes green; the cigarette smokes; a beetle sometimes crosses the picture; the longer one stays, the more the picture wears (grain, tape tears, scratches). A light runs over the cabinets now and then, or one flickers; the neons of the chips falter; the devices of the motel call (the television leads to VHS, the telephone to 3615, the chessboard to Fauna Chess, the cards to Erratik, Unkle Maukie to Korong!, the Koins on the floor to 3615 KOINS, the lyre to Motel Sound, the window to FaunaTor, the boxes to Katabatik). On screen, the sign reads INSERT KOIN, INTERSEKTION, NOIR INSEKT or SEKTOR INN, drawn at random, and changes every few seconds under the visitor's eyes; the address stays insertkoin. The Bio tile reads BIO, BIOGRAPHIK or BIOTENIEB; the Koins sometimes read Kinos. Each time the title screen opens, it takes the faint colour of one Mask drawn at random: a soft wash over the picture, its lines and golds leaning a little toward it.
+### The cabinet itself
+The sign reads INSERT KOIN, scrambled now and then into INTERSEKTION, SEKTOR INN or NOIR INSEKT; the address stays insertkoin. The Lore sticker changes its word (Lore, Tales, Korhogo, Diegesis) and its colour, and glints every 9 to 25 seconds. Every block of the cabinet (plant, camera, sign, screen, console, coin box, sticker, knobs) comes off under the mouse or a long press, snaps to the edges and axes of the others, and goes back home when dropped off the cabinet or onto another block. Each press on the Dekonect magnet knocks the sections apart, lets them float, then draws them back one by one in a new order. The plant breathes, rustles under the hand, takes water from two quick taps and shakes at every sound of the machine. The cabinet comes in wood or metal, drawn at each arrival; its formica wears one step every two visits. Its machine sounds (relays, neon, tube, coin mechanism, a 50 Hz transformer) start at the first gesture and drop while Motel Sound plays or a program runs.
 
-### The guide
-A few seconds after the title screen opens, then now and then, a guide wanders along the cabinets, shining in its colour when it arrives: C7H5N3O6 (blue), Honey Buzzard (red), Ts'ui Pên (orange) or Croisière Noire (its own grey), drawn from their Korong! sprites. Touched, it walks every cabinet and chip, then Motel Sound and Kapture, lights each one and names it with one line. A click elsewhere, or Escape, stops it. The mouse or a finger also grabs it and throws it: it slides and bounces off the edges like the Korong! puck, silent, lighting up at each impact; after one or two impacts it lays a Koin that goes to the counter by itself (one or two Koins at most per visit, however long one plays). Now and then, hitting an edge, it swears. Thrown in the middle of a visit, it takes it up again a few seconds later. Every visit starts on any tile or menu, at random.
+### The guides
+C7H5N3O6, Honey Buzzard, Ts'ui Pên or Croisière Noire, drawn from their Korong! sprites, tour the cabinet at every visit: first the Mauk Tenieb plate or Burrows, then every key and group at random. The guide sits on top of what it shows, with a line in a bubble beside it, and the view scrolls with it. A gesture of the visitor freezes it a moment, then the tour goes on. The mouse or a finger also grabs it and throws it: it bounces off the edges like the Korong! puck and lays one or two Koins per visit at most. A knob of the cabinet sends the guides away.
 
 ---
 
@@ -142,7 +148,7 @@ FotoFauna, the photo editor of Insert Koin, reproduces the looks of the photo ap
 
 ## Habillages
 
-`kave/` dresses the programs of Insert Koin as four other machines. `kos.html`: KorhogOS, a desktop in four period skins (Windows 95, Mac OS 8, Raspberry Pi, CDE), with icons, Explorer, Notepad, an MS-DOS prompt and a Control Panel. `dvd.html`: the menu of a DVD from the early 2000s, with its language screen, warning, chapters and bonus. `tv.html`: the TV of a motel, its programme guide on channel 1 and its teletext. `videoclub.html`: a video store, its shelf of 33 tapes, a tape in hand, face and back, and the TV of the counter. Each program opens the arcade on itself through `?p=`: `https://mauktenieb.github.io/insertkoin/?p=chess` (keys: chess, fi, puck, faunarratics, c4, hang, mm, erratic, fauneye, vhs, photo, bb, diktat, terminal, repo, tor, katabatik, skopo).
+`kave/` dresses the programs of Insert Koin as four other machines. `kos.html`: KorhogOS, a desktop in four period skins (Windows 95, Mac OS 8, Raspberry Pi, CDE), with icons, Explorer, Notepad, an MS-DOS prompt and a Control Panel. `dvd.html`: the menu of a DVD from the early 2000s, with its language screen, warning, chapters and bonus. `tv.html`: the TV of a motel, its programme guide on channel 1 and its teletext. `videoclub.html`: a video store, its shelf of 32 tapes (the 18 Masks and 14 programs), a tape in hand, face and back, and the TV of the counter. Each program opens the arcade on itself through `?p=`: `https://mauktenieb.github.io/insertkoin/?p=chess` (keys: chess, fi, puck, faunarratics, c4, hang, mm, erratic, fauneye, vhs, photo, bb, diktat, terminal, repo, tor, katabatik, skopo).
 
 ## Saved files
 
@@ -212,7 +218,7 @@ The notes follow the house prose rules of the method repo ([prose/RULES.md](http
   - Fauna Chess: fairy chess against the Fauna.
   - Faunarratik: a tale built from the sheets of the Masks. Still alpha test.
   - FaunInvaders: the eighteen Masks march and drop bombs, each Mask in its own way.
-  - [Kamera](https://mauktenieb.github.io/insertkoin/kamera/): the camera and sound recorder, with 1,998 looks from 2010s photo apps.
+  - [Kamera](https://mauktenieb.github.io/insertkoin/kamera/): the camera and sound recorder, with 1,998 looks from 2010s photo apps. [VCR](https://mauktenieb.github.io/insertkoin/vcr/) opens either this camera or the TV of the room, drawn at random.
   - [Musik](https://mauktenieb.github.io/insertkoin/musik/) / [Zene](https://mauktenieb.github.io/insertkoin/zene/): a sequencer of 15 to 21 steps, the Masks as figurines on a walnut bench, a turntable for sound and video.
   - [StudioRhogo](https://mauktenieb.github.io/studio/): a 32-track studio that syncs a film to the music.
 - [MiniTale](https://mauktenieb.github.io/3615/): the Minitel of the Korhogo Fauna: messages, Koins, Kurations, the Hall of Kave.
