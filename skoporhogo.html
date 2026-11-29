@@ -1379,9 +1379,15 @@ view.addEventListener('pointermove',e=>{ if(!drag) return; const r=view.getBound
 view.addEventListener('pointerup',e=>{ const d=drag; drag=null; if(d&&!d.moved) pickAt(e); });
 view.addEventListener('wheel',e=>{ e.preventDefault(); const r=view.getBoundingClientRect();
   zoomAt(e.deltaY<0?1.15:1/1.15,((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1); },{passive:false});
+function kabine(){ let P=null; try{ if(parent!==window&&typeof parent.pay==='function'&&typeof parent.openCalque==='function') P=parent; }catch(e){}
+  if(P){ if(P.pay()) P.openCalque('/kabine/','Kabine'); return; }
+  let k=3; try{ const s=localStorage.getItem('ik.koins'); if(s!==null) k=+s||0; }catch(e){}
+  if(k<1) return; try{ localStorage.setItem('ik.koins',String(k-1)); }catch(e){} location.href='/kabine/'; }
 function pickAt(e){
   const r=view.getBoundingClientRect(); mouse.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
   ray.setFromCamera(mouse,cam);
+  /* 29 nov. 2026 (Mauk Tenieb) : la borne d'arcade des Masks fait tourner Kabine, un jeu StudioRhogo ; un clic dessus coûte une Koin */
+  { const h=ray.intersectObjects(scene.children,true).find(x=>x.object.visible&&!x.object.isSprite); if(h&&h.point.x>17.9&&h.point.x<18.96&&h.point.z>5.05&&h.point.z<6.95&&h.point.y<1.8){ kabine(); return; } }
   const hits=ray.intersectObjects(AG.map(a=>a.root),true).filter(h=>h.object.userData.agent!=null&&h.object.visible&&!(h.object.isSprite));
   if(hits.length) select(hits[0].object.userData.agent);
   else { // nearest on screen within 24px

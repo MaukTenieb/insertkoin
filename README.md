@@ -28,6 +28,7 @@ Insert Koin is a network of Kaves: places of the Korhogo world, the world of the
     - Erratik: the memory game.
     - Katabatik: a die picks a mini-game: Konnect4, Akasztófa, Erratik.
     - [SkopoRhogo](https://mauktenieb.github.io/insertkoin/skoporhogo/): the Korhogo Fauna live in an isometric motel room.
+      - [Kabine](https://mauktenieb.github.io/kabine/), a StudioRhogo game, runs on the arcade cabinet of the room: one Koin per credit. The Korhogo Fauna wanted to have fun with the Kerema's vibe-coding. This is the game they play in SkopoRhogo. Officially. Code: [github.com/MaukTenieb/kabine](https://github.com/MaukTenieb/kabine).
   - [FaunEye](https://mauktenieb.github.io/insertkoin/fauneye/): the suite of machines.
     - TVCR, the television of the room.
     - [Kamera](https://mauktenieb.github.io/insertkoin/kamera/) / [Kamescope](https://mauktenieb.github.io/insertkoin/kamescope/) / [Kamcorder](https://mauktenieb.github.io/insertkoin/kamcorder/) / [KamOrhogo](https://mauktenieb.github.io/insertkoin/kamorhogo/) / [KeremaKam](https://mauktenieb.github.io/insertkoin/keremakam/): the camera and sound recorder, with 1,998 looks from 2010s photo apps. [VCR](https://mauktenieb.github.io/insertkoin/vcr/) opens either this camera or the TV of the room, drawn at random.
@@ -103,7 +104,7 @@ In the VHS deck, the key ♡ puts the track playing into the visitor's own casse
 
 ## Koins
 
-- One Koin opens a game (a Korong! duel or run, a Korhogo game). The machines (3615, VHS, FotoFauna, FaunaTor, SkopoRhogo, Reporhogo) and Motel Sound are free.
+- One Koin opens a game (a Korong! duel or run, a Korhogo game, a Kabine credit on the arcade cabinet of SkopoRhogo). The machines (3615, VHS, FotoFauna, FaunaTor, SkopoRhogo, Reporhogo) and Motel Sound are free.
 - Every win, in any game, brings one Koin. A win rains Koins on the screen.
 - In the 3615: 3 Koins at the first connection of the day to 3615 KOINS, then 1 per connection an hour at least after the previous one, 10 a day at most; 1 per Fauna profile read to its last page, once per profile; 1 per message sent, in a Kave or privately, 5 a day at most.
 - At 0, one Koin comes back after 60 seconds.
