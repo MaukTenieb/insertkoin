@@ -9,14 +9,14 @@
  * training artificial intelligence. Contact: mauktenieb@gmail.com
  */
 
-/* KG module "katabatik" -- KATABATIK: hub + Connect-4 / Sampler / Hungarian Hangman / Mastermind (panels #c4-panel, #bb-panel, #hang-panel, #mm-panel) + BakuBoom helpers. Connect-4 and the BakuBoom helpers are copied verbatim from kofa.js (Korhogo); the Sampler, the Hangman and Mastermind are Insert Koin additions. The dormant Pairs panel was purged (memory lives in Erratik). */
+/* KG module "katabatik" -- KATABATIK: hub + Connect-4 / Sampler / Hungarian Hangman (panels #c4-panel, #bb-panel, #hang-panel) + BakuBoom helpers. Connect-4 and the BakuBoom helpers are copied verbatim from kofa.js (Korhogo); the Sampler and the Hangman are Insert Koin additions. The dormant Pairs panel was purged (memory lives in Erratik). */
 
 // ============================================================
 // KATABATIK hub -- four games under one roof; Connect 4 stays the entry point.
 // ============================================================
 function kbShow(which){
   if(typeof kkClick==='function')try{kkClick();}catch(_e){}
-  ['c4-panel','bb-panel','hang-panel','mm-panel','fi-panel'].forEach(function(id){
+  ['c4-panel','bb-panel','hang-panel','fi-panel'].forEach(function(id){
     var p=document.getElementById(id);if(p)p.style.display='none';
   });
   var _tt=document.getElementById('title');
@@ -26,10 +26,6 @@ function kbShow(which){
   if(which==='hang'){
     var hp=document.getElementById('hang-panel');if(hp)hp.style.display='flex';
     hangMaybeNew();return;
-  }
-  if(which==='mm'){
-    var mp=document.getElementById('mm-panel');if(mp)mp.style.display='flex';
-    mmMaybeNew();return;
   }
   if(which==='fi'){
     var fp=document.getElementById('fi-panel');if(fp)fp.style.display='flex';
@@ -474,7 +470,7 @@ function bakuBoomToChessMenu(){
     feed.appendChild(el);feed.scrollTop=feed.scrollHeight;
   }
   _bakuGlitch(function(){
-    ['c4-panel','bb-panel','hang-panel','mm-panel','fi-panel','og-panel'].forEach(function(id){
+    ['c4-panel','bb-panel','hang-panel','fi-panel','og-panel'].forEach(function(id){
       var p=document.getElementById(id);if(p)p.style.display='none';
     });
     if(typeof OG!=='undefined'&&OG){try{OG.cleanup();}catch(_e){}OG=null;}
@@ -489,7 +485,7 @@ window.bakuBoomToChessMenu=bakuBoomToChessMenu;
 
 function bakuBoomToSynth(won){
   _bakuGlitch(function(){
-    ['c4-panel','bb-panel','hang-panel','mm-panel','og-panel'].forEach(function(id){
+    ['c4-panel','bb-panel','hang-panel','og-panel'].forEach(function(id){
       var p=document.getElementById(id);if(p)p.style.display='none';
     });
     if(typeof OG!=='undefined'&&OG){try{OG.cleanup();}catch(_e){}OG=null;}
@@ -1216,176 +1212,6 @@ function hangFigKick(){
   if(!_hangRaf)_hangRaf=requestAnimationFrame(step);
 }
 window.hangFigKick=hangFigKick;
-
-// ============================================================
-// MASTERMIND -- 3 niveaux ; chaque pion est un Mask : sa couleur et son signe du Substack (MOVEMENT 3 et 4).
-// Le premier essai est tiré au hasard et noté d'office ; le joueur reprend au deuxième.
-// ============================================================
-var MM_COLORS=['#d32f2f','#4fc3f7','#66bb6a','#ffd54f','#ab47bc','#ff7043','#78909c','#f48fb1'];
-var MM_MASKS=[['Honey Buzzard','\u{1313F}'],['C7H5N3O6','\u2658'],['Auvergne','\u2656'],['Truce','\u2658'],['Poisoned Well','\u265D'],["Ts'ui P\u00ean",'\u2657'],['Silent Pact','\u265C'],['Aube','\u2655']];
-function mmPegIn(c){return '<i class="mm-g" aria-hidden="true">'+MM_MASKS[c][1]+'</i>';}
-function mmRandRow(L,avoid){var g,tries=0;do{g=[];for(var s=0;s<L.slots;s++){var c;do{c=Math.floor(Math.random()*L.colors);}while(!L.dup&&g.indexOf(c)>=0);g.push(c);}tries++;}while(avoid&&g.join()===avoid.join()&&tries<50);return g;}
-var MM_LEVELS=[
-  {slots:4,colors:6,rows:10,dup:false},
-  {slots:4,colors:8,rows:10,dup:true},
-  {slots:5,colors:8,rows:10,dup:true}
-];
-var _mm=null;
-function mmMaybeNew(){
-  var panel=document.getElementById('mm-panel');if(!panel)return;
-  panel.style.display='flex';
-  var _tt=document.getElementById('title');if(_tt)_tt.style.visibility='hidden';
-  if(!_mm||_mm.over)mmNew(_mm?_mm.level:0);else mmDraw();
-}
-function mmNew(lv){
-  var L=MM_LEVELS[lv||0];
-  var secret=[];
-  for(var s=0;s<L.slots;s++){
-    var c;
-    do{c=Math.floor(Math.random()*L.colors);}while(!L.dup&&secret.indexOf(c)>=0);
-    secret.push(c);
-  }
-  _mm={level:lv||0,secret:secret,rows:[],cur:[],over:false,won:false};
-  /* the first row is imposed by chance, scored like any other, and never the code itself */
-  var first=mmRandRow(L,secret);_mm.rows.push({guess:first,fb:mmScore(first,secret),dealt:true});
-  var tabs=document.querySelectorAll('.mm-lv');
-  tabs.forEach(function(t,i){t.className='mm-lv'+(i===(lv||0)?' on':'');});
-  mmDraw();
-}
-function mmLevel(lv){if(typeof kkClick==='function')try{kkClick();}catch(_e){}mmNew(lv);}
-function mmScore(guess,secret){
-  var ex=0,near=0,sc={},gc={};
-  for(var i=0;i<secret.length;i++){
-    if(guess[i]===secret[i])ex++;
-    else{sc[secret[i]]=(sc[secret[i]]||0)+1;gc[guess[i]]=(gc[guess[i]]||0)+1;}
-  }
-  Object.keys(gc).forEach(function(k){if(sc[k])near+=Math.min(sc[k],gc[k]);});
-  return{ex:ex,near:near};
-}
-function mmPegs(g,cur){
-  var L=MM_LEVELS[_mm.level],h='';
-  for(var i=0;i<L.slots;i++){
-    if(g&&g[i]!==undefined){
-      h+='<span class="mm-peg"'+(cur?' data-action="mmPop()"':'')+' style="background:'+MM_COLORS[g[i]]+'" title="'+MM_MASKS[g[i]][0]+'">'+mmPegIn(g[i])+'</span>';
-    } else {
-      h+='<span class="mm-peg mm-empty"></span>';
-    }
-  }
-  return h;
-}
-function mmFb(fb,L){
-  var h='<span class="mm-fb">';
-  if(fb){
-    var no=L.slots-fb.ex-fb.near;
-    h+='<b class="mm-ex" title="'+kbT('well placed')+'">'+fb.ex+'</b>';
-    h+='<i class="mm-near" title="'+kbT('wrong spot')+'">'+fb.near+'</i>';
-    h+='<s class="mm-no" title="'+kbT('absent')+'">'+no+'</s>';
-    h+='<em>'+fb.ex+' '+kbT('well placed')+', '+fb.near+' '+kbT('wrong spot')+', '+no+' '+kbT('absent')+'</em>';
-  }
-  return h+'</span>';
-}
-function mmDraw(){
-  if(!_mm)return;
-  var L=MM_LEVELS[_mm.level];
-  var bEl=document.getElementById('mm-board'),pEl=document.getElementById('mm-palette'),
-      sEl=document.getElementById('mm-status'),okEl=document.getElementById('mm-ok');
-  if(!bEl)return;
-  var h='<div class="mm-legend"><b class="mm-ex"></b>'+kbT('well placed')+'<i class="mm-near"></i>'+kbT('wrong spot')+'<s class="mm-no"></s>'+kbT('absent')+'</div>';
-  for(var r=0;r<_mm.rows.length;r++){
-    h+='<div class="mm-row'+(_mm.rows[r].dealt?' mm-dealt':'')+'">'+mmPegs(_mm.rows[r].guess,false)+mmFb(_mm.rows[r].fb,L)+'</div>';
-  }
-  if(!_mm.over){
-    h+='<div class="mm-row mm-cur">'+mmPegs(_mm.cur,true)+mmFb(null,L)+'</div>';
-    var left=L.rows-_mm.rows.length-1;
-    for(var e=0;e<left;e++)h+='<div class="mm-row">'+mmPegs(null,false)+mmFb(null,L)+'</div>';
-  } else {
-    h+='<div class="mm-row mm-cur">'+mmPegs(_mm.secret,false)+mmFb(null,L)+'</div>';
-  }
-  bEl.innerHTML=h;
-  if(pEl){
-    var ph='';
-    if(!_mm.over){for(var c=0;c<L.colors;c++)ph+='<button class="mm-peg" style="background:'+MM_COLORS[c]+'" data-action="mmPick('+c+')" title="'+MM_MASKS[c][0]+'" aria-label="'+MM_MASKS[c][0]+'">'+mmPegIn(c)+'</button>';}
-    pEl.innerHTML=ph;
-  }
-  if(sEl){
-    if(_mm.over)sEl.textContent=_mm.won?kbT('CRACKED'):kbT('THE CODE');
-    else sEl.textContent=kbT('TRY')+' '+(_mm.rows.length+1)+'/'+L.rows;
-  }
-  if(okEl)okEl.style.display=(!_mm.over&&_mm.cur.length===L.slots)?'inline-block':'none';
-}
-function mmPick(c){
-  if(typeof kkClick==='function')try{kkClick();}catch(_e){}
-  if(!_mm||_mm.over)return;
-  var L=MM_LEVELS[_mm.level];
-  if(_mm.cur.length>=L.slots)return;
-  _mm.cur.push(c);
-  mmDraw();
-  kbSfx('tick',c);
-  try{var ps=document.querySelectorAll('#mm-board .mm-cur .mm-peg:not(.mm-empty)'),pg=ps[ps.length-1];if(pg&&pg.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)pg.animate([{transform:'translateY(-26px) scale(.7)',opacity:.2},{transform:'translateY(2px) scale(1.06)',opacity:1,offset:.75},{transform:'none'}],{duration:220,easing:'cubic-bezier(.5,0,.9,.5)'});}catch(_e){}
-}
-function mmPop(){
-  if(typeof kkClick==='function')try{kkClick();}catch(_e){}
-  if(!_mm||_mm.over)return;
-  _mm.cur.pop();
-  mmDraw();
-}
-function mmSubmit(){
-  if(typeof kkClick==='function')try{kkClick();}catch(_e){}
-  if(!_mm||_mm.over)return;
-  var L=MM_LEVELS[_mm.level];
-  if(_mm.cur.length<L.slots)return;
-  var fb=mmScore(_mm.cur,_mm.secret);
-  _mm.rows.push({guess:_mm.cur.slice(),fb:fb});
-  _mm.cur=[];
-  if(fb.ex===L.slots){_mm.over=true;_mm.won=true;if(window.KG&&KG.win)KG.win('katabatik',{game:'mm'});}
-  else if(_mm.rows.length>=L.rows){_mm.over=true;_mm.won=false;}
-  mmDraw();
-  for(var q=0;q<fb.ex+fb.near;q++)(function(q,hi){setTimeout(function(){kbSfx('tick',hi?10:2);},90+q*85);})(q,q<fb.ex);
-}
-window.mmNew=mmNew;window.mmLevel=mmLevel;window.mmPick=mmPick;window.mmPop=mmPop;window.mmSubmit=mmSubmit;
-
-/* [IK] things fall in Katabatik: one small sound kit, one context (the site's FX switch reaches it) */
-function kbSfx(kind,v){
-  try{
-    var ac=kbSfx.ac||(kbSfx.ac=new(window.AudioContext||window.webkitAudioContext)());
-    if(ac.state==='suspended'&&(!window.__ikFx||window.__ikFx.on()))try{ac.resume();}catch(_r){}
-    if(window.__ikFx&&!window.__ikFx.on())return;
-    var t=ac.currentTime+.005,o,g,f,n,b,d,i;
-    function noise(dur){var len=Math.ceil(ac.sampleRate*dur);if(!kbSfx.nb||kbSfx.nb.length<len){kbSfx.nb=ac.createBuffer(1,Math.ceil(ac.sampleRate*.6),ac.sampleRate);d=kbSfx.nb.getChannelData(0);for(i=0;i<d.length;i++)d[i]=Math.random()*2-1;}var s=ac.createBufferSource();s.buffer=kbSfx.nb;return s;}
-    function env(node,peak,dur){var gg=ac.createGain();gg.gain.setValueAtTime(peak,t);gg.gain.exponentialRampToValueAtTime(.0004,t+dur);node.connect(gg);gg.connect(ac.destination);return gg;}
-    v=v==null?1:v;
-    if(kind==='clack'){ /* a disc lands in the column: plastic on plastic, deeper after a long fall */
-      n=noise(.08);f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1700+Math.random()*700;f.Q.value=3;n.connect(f);env(f,.22*v,.07);n.start(t);n.stop(t+.09);
-      o=ac.createOscillator();o.type='triangle';o.frequency.setValueAtTime(180+Math.random()*40,t);o.frequency.exponentialRampToValueAtTime(90,t+.09);env(o,.12*v,.1);o.start(t);o.stop(t+.12);
-    } else if(kind==='tick'){ /* a peg drops into its hole */
-      o=ac.createOscillator();o.type='square';o.frequency.setValueAtTime(1400+(v||0)*90,t);o.frequency.exponentialRampToValueAtTime(700,t+.03);env(o,.04,.05);o.start(t);o.stop(t+.06);
-      n=noise(.03);f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=3000;n.connect(f);env(f,.06,.03);n.start(t);n.stop(t+.04);
-    } else if(kind==='thud'){ /* a letter falls off the keyboard and hits the floor */
-      o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(48,t+.18);env(o,.22,.22);o.start(t);o.stop(t+.24);
-      n=noise(.12);f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=600;n.connect(f);env(f,.18,.12);n.start(t);n.stop(t+.13);
-    } else if(kind==='rattle'){ /* the board is emptied */
-      for(i=0;i<9;i++){(function(k){var tt=t+k*.035+Math.random()*.02;var nn=noise(.05),ff=ac.createBiquadFilter();ff.type='bandpass';ff.frequency.value=1500+Math.random()*1200;ff.Q.value=2.5;nn.connect(ff);var gg=ac.createGain();gg.gain.setValueAtTime(.12,tt);gg.gain.exponentialRampToValueAtTime(.0004,tt+.05);ff.connect(gg);gg.connect(ac.destination);nn.start(tt);nn.stop(tt+.06);})(i);}
-    }
-  }catch(_e){}
-}
-/* a wrong letter falls off the hangman's keyboard */
-function hangFall(L){
-  try{
-    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){kbSfx('thud');return;}
-    var k=document.querySelector('[data-action="hangGuess(\''+L+'\')"]');if(!k)return;
-    var r=k.getBoundingClientRect(),c=k.cloneNode(true);c.removeAttribute('data-action');c.disabled=true;
-    c.style.cssText='position:fixed;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;margin:0;z-index:9999;pointer-events:none;border-color:rgba(211,47,47,.7);color:#e57373';
-    (document.querySelector('.kg-layer')||document.body).appendChild(c);
-    var fall=Math.max(160,innerHeight-r.top+40),rot=(Math.random()-.5)*160;
-    var a=c.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate('+(Math.random()-.5)*40+'px,-14px) rotate('+rot*.1+'deg)',offset:.12},{transform:'translate('+(Math.random()-.5)*90+'px,'+fall+'px) rotate('+rot+'deg)',opacity:.85}],{duration:650+fall*.6,easing:'cubic-bezier(.45,0,.9,.55)',fill:'forwards'});
-    setTimeout(function(){kbSfx('thud');},Math.min(900,420+fall*.35));
-    a.onfinish=function(){c.remove();};
-  }catch(_e){}
-}
-
-/* the hangman also answers the physical keyboard (a Hungarian one types Ő, Ű… directly) */
-document.addEventListener('keydown',function(e){var p=document.getElementById('hang-panel');if(!p||p.style.display==='none'||!_hang||_hang.over||e.ctrlKey||e.metaKey||e.altKey)return;
-  var L=String(e.key||'').toUpperCase();if(L.length===1&&HANG_KEYS.indexOf(L)>=0){e.preventDefault();hangGuess(L);}});
 
 // ============================================================
 // FAUNINVADERS -- the 18 Masks in formation, each with the bomb of its Korong! signature.

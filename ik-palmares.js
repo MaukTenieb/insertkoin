@@ -95,7 +95,7 @@
   /* HALL OF KAVE: this browser's card (localStorage ik.kave), sent to the relays a few seconds after each change */
   var KV=null,kvT=0;
   function kvGet(){if(KV)return KV;try{KV=JSON.parse(localStorage.getItem('ik.kave'))||{};}catch(e){KV={};}
-    ['ka','kb','du','fi','cl','er','c4','hg','mm','ko'].forEach(function(k){KV[k]=+KV[k]||0;});return KV;}
+    ['ka','kb','du','fi','cl','er','c4','hg','ko'].forEach(function(k){KV[k]=+KV[k]||0;});return KV;}
   function kvSave(){try{localStorage.setItem('ik.kave',JSON.stringify(KV));}catch(e){}}
   function kvPut(){kvSave();clearTimeout(kvT);kvT=setTimeout(kvSend,5000);}
   function kvName(){var n='';try{n=JSON.parse(localStorage.getItem('vdx.nick'))||'';}catch(e){}if(!n)n=lastIni();return String(n).replace(/[^\w\- .'À-ÿ]/g,'').slice(0,16)||'KORHOGO';}
@@ -109,7 +109,7 @@
     /* a win reported by kg-loader (KG.onwin) or by Korong! (duel) */
     win:function(name,d){var c=kvGet();d=d||{};
       if(name==='duel')c.du++;else if(name==='chess')c.cl+=Math.max(1,Math.min(3,+d.level||1));else if(name==='erratic')c.er++;
-      else if(name==='katabatik'&&d.game==='c4')c.c4++;else if(name==='katabatik'&&d.game==='hang')c.hg++;else if(name==='katabatik'&&d.game==='mm')c.mm++;else return;kvPut();},
+      else if(name==='katabatik'&&d.game==='c4')c.c4++;else if(name==='katabatik'&&d.game==='hang')c.hg++;else return;kvPut();},
     card:function(){return Object.assign({},kvGet());},
     points:function(){return libs().then(function(){return R.points(kvGet());});}
   };

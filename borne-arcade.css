@@ -392,7 +392,7 @@ html.borne:not([data-prog]):not([data-mode=device]):not([data-habit=fauneye]):no
 /* 31 oct., lot 1.1 (boucle PDCA, itération 1, champ g) : capitales dans l'interface des programmes (g4), corps de 12 px au moins (g2), zones de frappe de 44 px au toucher (g3).
    Le contenu de lecture garde sa casse : récits de Faunarratik, pages du BakuBook, titres de morceaux venus des données, saisie du visiteur. */
 html.borne .vhs :is(button,label):not(.vhs-shelf *):not(.vhs-tape *){text-transform:uppercase!important}
-html.borne #kg-root #mm-panel button{text-transform:uppercase!important}
+
 /* points de groupe : 44 px de large, zone de 44 px de haut autour du point de 9 px */
 /* boutons ronds de la barre : le bouton garde ses 36 px, sa zone de frappe fait 44 px ; un pas de 44 px entre deux boutons */
 html.borne .b-bezelfoot :is(.b-px,.b-imm){position:relative!important;overflow:visible!important}
@@ -411,17 +411,17 @@ html.borne #select .lobby .spot.armed{background:radial-gradient(closest-side,co
 /* VHS : touches de la télé et du magnétoscope, zone de 44 px */
 html.borne .vhs :is(.vhs-tv-key,.vhs-key){position:relative}
 html.borne .vhs :is(.vhs-tv-key,.vhs-key)::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
-/* Akasztófa, MaskerMind, Musik (Katabatik) : le jeu tient dans l'écran à sa taille de lecture, sans réduction ; lettres et pions de 44 px au toucher */
-html.borne #kg-root :is(#hang-panel,#mm-panel,#bb-panel){container-type:size}
+/* Akasztófa, Musik (Katabatik) : le jeu tient dans l'écran à sa taille de lecture, sans réduction ; lettres et pions de 44 px au toucher */
+html.borne #kg-root :is(#hang-panel,#bb-panel){container-type:size}
 html.borne #kg-root #hang-panel #hang-tr:empty{display:none!important}
 html.borne #kg-root #hang-panel #hang-keys{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;gap:3px!important;max-width:none!important}
 html.borne #kg-root #hang-panel .hang-row{display:contents!important}
 html.borne #kg-root #hang-panel .hang-key{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important}
 html.borne #kg-root #hang-panel #hang-cv{width:auto!important;max-width:none!important;aspect-ratio:440/560}
-html.borne #kg-root #mm-board .mm-row{min-height:0!important}
-html.borne #kg-root #mm-palette .mm-peg{width:44px!important;height:44px!important}
-html.borne #kg-root #mm-panel .mm-lv{min-height:44px!important}
-html.borne #kg-root #mm-board .mm-fb :is(b,i,s){font-size:12px!important}
+
+
+
+
 html.borne #kg-root #bb-panel .bb-step{min-height:0!important}
 html.borne #kg-root #bb-panel .bb-label{font-size:12px!important;line-height:1!important}
 html.borne #kg-root #bb-panel input[type=range]#bb-bpm{height:44px!important;border:0!important;box-shadow:none!important;padding:0!important;background:linear-gradient(rgba(201,168,76,.3),rgba(201,168,76,.3)) center/100% 2px no-repeat!important}
@@ -431,12 +431,12 @@ html.borne #kg-root #bb-panel #bb-controls button{min-height:44px!important}
   html.borne #kg-root #hang-panel{gap:8px!important;padding:12px!important}
   html.borne #kg-root #hang-panel #hang-cv{height:clamp(110px,calc(100cqh - 490px),280px)!important}
   html.borne #kg-root #hang-panel #hang-keys{width:326px!important}
-  html.borne #kg-root #mm-board{gap:4px!important}
-  html.borne #kg-root #mm-board .mm-peg{width:30px!important;height:30px!important}
-  html.borne #kg-root #mm-board .mm-peg .mm-g{font-size:17px!important}
+  
+  
+  
   html.borne #kg-root #bb-panel .bb-step{height:24px!important}
 }
-/* couché : deux colonnes ; à gauche la potence (Akasztófa), les commandes (MaskerMind, Musik), à droite le jeu */
+/* couché : deux colonnes ; à gauche la potence (Akasztófa), les commandes (Musik), à droite le jeu */
 @media (orientation:landscape){
   html.borne #kg-root #hang-panel:not([style*="display: none"]):not([style*="display:none"]){display:grid!important;grid-template-columns:auto auto;grid-auto-rows:min-content;align-content:center;justify-content:center;justify-items:center;column-gap:28px;row-gap:6px;padding:8px 12px!important}
   html.borne #kg-root #hang-panel>#hang-head{grid-column:1;grid-row:1/span 2;align-self:end}
@@ -446,12 +446,12 @@ html.borne #kg-root #bb-panel #bb-controls button{min-height:44px!important}
   html.borne #kg-root #hang-panel>#hang-word{grid-row:2}
   html.borne #kg-root #hang-panel>.kb-foot{position:absolute!important;margin:0!important}
   html.borne #kg-root #hang-panel #hang-keys{width:467px!important}
-  html.borne #kg-root #mm-panel:not([style*="display: none"]):not([style*="display:none"]){display:grid!important;grid-template-columns:auto auto;grid-auto-rows:min-content;align-content:center;justify-content:center;justify-items:center;column-gap:32px;row-gap:10px;padding:8px 12px!important}
-  html.borne #kg-root #mm-panel>:not(#mm-board){grid-column:1}
-  html.borne #kg-root #mm-panel>#mm-board{grid-column:2;grid-row:1/span 6;gap:3px!important}
-  html.borne #kg-root #mm-board .mm-peg{width:min(34px,calc((100cqh - 50px) / 10 - 5px))!important;height:min(34px,calc((100cqh - 50px) / 10 - 5px))!important}
-  html.borne #kg-root #mm-board .mm-peg .mm-g{font-size:max(13px,min(19px,calc((100cqh - 50px) / 20)))!important}
-  html.borne #kg-root #mm-board .mm-cur{padding:1px 6px!important}
+  
+  
+  
+  
+  
+  
   html.borne #kg-root #bb-panel:not([style*="display: none"]):not([style*="display:none"]){display:grid!important;grid-auto-rows:min-content;align-content:center;column-gap:24px;row-gap:4px;padding:8px 12px!important}
   html.borne #kg-root #bb-panel>#bb-motto{grid-column:1/-1}
   html.borne #kg-root #bb-panel>#bb-grid{grid-column:1;grid-row:2;gap:2px!important;width:min(520px,calc(100cqw - 300px))!important}

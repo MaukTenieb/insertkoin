@@ -360,10 +360,10 @@ html.borne[data-prog][data-big=tate]{--gw:min(calc(100vw - 80px),calc((100dvh - 
 /* ---------- programmes : cibles de 44 px, textes lisibles, rien de coupé ---------- */
 html.borne #bb-panel{overflow-y:auto!important}
 html.borne .bb-step{min-height:34px}
-html.borne #bb-panel button,html.borne #mm-panel button,html.borne #c4-panel button,html.borne #hang-panel button{min-height:44px}
-html.borne #mm-board .mm-legend,html.borne #mm-board em{display:none!important}
-html.borne #mm-panel>#mm-levels{order:0}html.borne #mm-panel>#mm-status{order:1}html.borne #mm-panel>#mm-palette{order:2}html.borne #mm-panel>#mm-actions{order:3}html.borne #mm-panel>#mm-board{order:4}html.borne #mm-panel>.kb-foot{order:5}
-html.borne #mm-palette .mm-peg{width:44px;height:44px}
+html.borne #bb-panel button,html.borne #c4-panel button,html.borne #hang-panel button{min-height:44px}
+
+
+
 html.borne .hang-key{min-height:44px;min-width:28px}
 html.borne .ch-sel-btn{min-height:44px}
 html.borne #ch-kerema-btn{min-height:44px;font-size:12px}
@@ -874,10 +874,9 @@ html.borne .b-plate .b-badge b{animation:bplateink 9s ease-in-out infinite}
 html.b-charte #mem .m-btn{padding:.9em 18px!important;font-size:13px!important}
 
 
-/* ---------- MaskerMind : une partie des pions, tirée au hasard à chaque partie, sont des Koins teintés à la couleur de leur Mask ; les autres gardent le signe échiquéen ---------- */
-html.borne #mm-panel .mm-peg.b-koin:not(.mm-empty){background-image:url(koin.webp)!important;background-size:112% 112%!important;background-position:center!important;background-repeat:no-repeat!important;
-  background-blend-mode:luminosity!important;border-radius:50%!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.35),0 2px 3px rgba(0,0,0,.6)!important;color:#1a1208!important}
-html.borne #mm-panel .mm-peg.b-koin:not(.mm-empty) svg,html.borne #mm-panel .mm-peg.b-koin:not(.mm-empty) *{filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}
+
+
+
 html.b-charte #mem h1{font-size:clamp(56px,14vw,96px)!important}
 
 /* ---------- la manette à ressort : le ressort pilote l'angle, sans transition ; la tige s'étire un peu avec la vitesse ---------- */
@@ -1412,7 +1411,7 @@ html.borne :is(.brand,.logo,.msg .big,.over h2,.kdrop,.cab .bigdie,.heroText .lo
 html.borne :is(.cab.dice b,.spot.won)::after,html.borne .guide::before,html.borne .guide::after{text-shadow:0 1px 0 rgba(0,0,0,.6)!important}
 html.borne #kg-root #chess-board .piece{text-shadow:0 1px 2px rgba(0,0,0,.9)!important}
 html.borne #m-board .card.kcur,html.borne #chess-board .sq.kcur{box-shadow:none!important}
-html.borne :is(#chess,#mem,#mm-panel,#hang-panel,#bb-panel,#konklave-panel) button:active{box-shadow:inset 0 2px 3px rgba(0,0,0,.45)!important}
+html.borne :is(#chess,#mem,#hang-panel,#bb-panel,#konklave-panel) button:active{box-shadow:inset 0 2px 3px rgba(0,0,0,.45)!important}
 html.borne .b-dot.on::after{box-shadow:none!important}
 html.borne .b-bezelfoot #koins.b-credit{background:linear-gradient(170deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.015) 38%,transparent 40%),#070605!important}
 

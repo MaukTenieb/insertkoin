@@ -18,8 +18,8 @@
  *   KG.onwin       = null       [KG] Set to function(name,detail){...}; called once per win:
  *                               'chess'     player beats the AI (takes the King)      detail {winner,level,moves}
  *                               'erratic'   all pairs found (original mWin)           detail {pairs,moves,time}
- *                               'katabatik' player wins Connect 4 / Hangman / Mastermind, or clears a FaunInvaders wave  detail {game,...}
- *                               (Sampler / Hangman / Mastermind have no win hook; the original Beat Box never fired.)
+ *                               'katabatik' player wins Connect 4 / Hangman, or clears a FaunInvaders wave  detail {game,...}
+ *                               (Sampler / Hangman have no win hook; the original Beat Box never fired.)
  *   KG.isOpen(name)             true while a game opened with KG.open is on screen.
  *   KG.stats                    bytes fetched per file (for diagnostics).
  *
@@ -52,7 +52,7 @@
     erratic:     {mods:['erratic'],           roots:['mem'],                            entry:function(){window.openMem();}},
     faunarratics:{mods:['faunarratics'],      roots:['konklave-panel'],                 entry:function(){window.openFaunarratics();}},
     // the arcade's die picks one of the five games (window.__ikKata); Connect 4 when nothing was rolled; kbShow always runs, so a panel left open by the previous game closes
-    katabatik:   {mods:['katabatik'],         roots:['c4-panel','bb-panel','hang-panel','mm-panel','fi-panel'], entry:function(){window.chRandomMask();var g=window.__ikKata;window.__ikKata=null;if(window.kbShow)window.kbShow(g||'c4');}},
+    katabatik:   {mods:['katabatik'],         roots:['c4-panel','bb-panel','hang-panel','fi-panel'], entry:function(){window.chRandomMask();var g=window.__ikKata;window.__ikKata=null;if(window.kbShow)window.kbShow(g||'c4');}},
     // KAM: the camera opens at once; SKREEN is taken by the host page, without this module
     kapture:     {mods:['kapture'],           roots:['kapture-overlay'],                entry:function(){window.kaptureStart();}},
     // VHS deck: library + recorder warm up in the background, the deck opens on the scrapes

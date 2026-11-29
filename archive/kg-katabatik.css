@@ -75,55 +75,42 @@
 :where(.kg-layer) .hang-key.hang-used{opacity:.25;cursor:default;}
 :where(.kg-layer) #hang-again{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.14em;
   color:#0b0805;background:#c9a84c;border:1px solid #c9a84c;border-radius:5px;padding:10px 22px;cursor:pointer;}
-/* ---- Mastermind ---- */
-:where(.kg-layer) #mm-levels{display:flex;gap:6px;}
-:where(.kg-layer) .mm-lv{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.1em;
-  color:rgba(201,168,76,.55);background:transparent;border:1px solid rgba(201,168,76,.28);
-  border-radius:5px;padding:8px 14px;cursor:pointer;}
-:where(.kg-layer) .mm-lv.on{color:#0b0805;background:#c9a84c;border-color:#c9a84c;}
-:where(.kg-layer) #mm-board{display:flex;flex-direction:column;gap:6px;}
-:where(.kg-layer) .mm-row{display:flex;align-items:center;gap:12px;min-height:46px;}
-:where(.kg-layer) .mm-legend{display:flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:12px;
-  letter-spacing:.05em;color:rgba(201,168,76,.8);margin-bottom:4px;}
-:where(.kg-layer) .mm-legend b,.mm-legend i,.mm-legend s{width:14px;height:14px;border-radius:50%;display:inline-block;}
-:where(.kg-layer) .mm-legend b{background:#c9a84c;}
-:where(.kg-layer) .mm-legend i{border:1.5px solid rgba(201,168,76,.85);}
-:where(.kg-layer) .mm-legend s{background:rgba(255,255,255,.1);text-decoration:none;}
-:where(.kg-layer) .mm-cur{background:rgba(201,168,76,.06);border-radius:5px;padding:3px 6px;}
-:where(.kg-layer) .mm-peg{width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,0,0,.35);
-  display:inline-block;cursor:default;}
-:where(.kg-layer) .mm-peg.mm-empty{background:rgba(255,255,255,.05);border:1px dashed rgba(201,168,76,.35);}
-:where(.kg-layer) #mm-palette .mm-peg{cursor:pointer;border-color:rgba(0,0,0,.35);}
-:where(.kg-layer) #mm-palette .mm-peg:hover{box-shadow:0 0 6px rgba(255,255,255,.35);}
-:where(.kg-layer) .mm-fb{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:none;}
-:where(.kg-layer) .mm-fb b,.mm-fb i,.mm-fb s{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-  font-family:'DM Mono',monospace;font-size:12px;font-style:normal;font-weight:400;text-decoration:none;}
-:where(.kg-layer) .mm-fb .mm-ex{background:#c9a84c;color:#0b0805;}
-:where(.kg-layer) .mm-fb .mm-near{background:transparent;border:1.5px solid rgba(201,168,76,.85);color:#c9a84c;}
-:where(.kg-layer) .mm-fb .mm-no{background:rgba(255,255,255,.1);color:rgba(255,255,255,.55);}
-:where(.kg-layer) .mm-fb em{font-style:normal;font-size:12px;letter-spacing:.04em;color:rgba(201,168,76,.8);margin-left:4px;white-space:nowrap;}
-:where(.kg-layer) #mm-status{font-family:'DM Mono',monospace;font-size:13px;color:rgba(201,168,76,.7);min-height:18px;}
-:where(.kg-layer) #mm-palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:20px;}
-:where(.kg-layer) #mm-ok{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.15em;
-  color:#0b0805;background:#c9a84c;border:1px solid #c9a84c;border-radius:5px;padding:8px 22px;cursor:pointer;}
-:where(.kg-layer) #mm-actions{min-height:36px;display:flex;align-items:center;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* [IK] the whole name of each Mask, never cut */
 #bb-grid .bb-label{width:150px;overflow:visible}
 #bb-grid{max-width:520px}
 :where(.kg-layer) .kb-tab{font-size:22px;letter-spacing:0;line-height:1;min-width:46px;min-height:40px;padding:6px 10px}
 
-/* [IK] Mastermind: each peg shows its Mask's sign from the Substack (chess pieces, and the hieroglyph of Honey Buzzard) */
-@font-face{font-family:"IK Hiero";src:url(font-noto-hiero-honey.woff2) format("woff2");unicode-range:U+1313F;font-display:swap}
-:where(.kg-layer) .mm-peg{display:inline-flex;align-items:center;justify-content:center;}
-:where(.kg-layer) .mm-peg .mm-g{font-style:normal;font-size:22px;line-height:1;color:rgba(11,8,5,.82);font-family:"IK Hiero","Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans","Apple Symbols",sans-serif;font-variant-emoji:text;pointer-events:none;}
-:where(.kg-layer) .mm-row.mm-dealt{opacity:.8;}
-:where(.kg-layer) .mm-row.mm-dealt .mm-peg{border-style:dashed;border-color:rgba(201,168,76,.6);}
-/* [IK] Mastermind on a phone: five pegs and the feedback fit the width; the sentence under the dots gives way to the dots */
-@media (max-width:560px){
-  :where(.kg-layer) .mm-legend{flex-wrap:wrap;justify-content:center;}
-  :where(.kg-layer) .mm-fb em{display:none;}
-  :where(.kg-layer) .mm-row{gap:8px;}
-  :where(.kg-layer) #mm-board .mm-peg{width:34px;height:34px;}
-  :where(.kg-layer) #mm-board .mm-peg .mm-g{font-size:19px;}
-  :where(.kg-layer) .mm-fb b,:where(.kg-layer) .mm-fb i,:where(.kg-layer) .mm-fb s{width:20px;height:20px;}
-}
+
+
+
+
+
+
+
+

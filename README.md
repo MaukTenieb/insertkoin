@@ -26,7 +26,7 @@ Insert Koin is a network of Kaves: places of the Korhogo world, the world of the
     - Faunarratik: a tale built from the sheets of the Masks.
     - FaunInvaders: the 18 Masks march and drop bombs.
     - Erratik: the memory game.
-    - Katabatik: a die picks a mini-game: Konnect4, Akasztófa, MaskerMind.
+    - Katabatik: a die picks a mini-game: Konnect4, Akasztófa, Erratik.
     - [SkopoRhogo](https://mauktenieb.github.io/insertkoin/skoporhogo/): the Korhogo Fauna live in an isometric motel room.
   - [FaunEye](https://mauktenieb.github.io/insertkoin/fauneye/): the suite of machines.
     - TVCR, the television of the room.
@@ -61,7 +61,7 @@ At rest, the screen of the cabinet shows SkopoRhogo live. The console holds thre
 | **Fauna Chess** | Fairy chess against the Fauna: zero pawns, zero knights, one special piece a side (Grand Colonel, Malika); taking the king wins. |
 | **Faunarratik** | A tale built with the Masks. Every block of a Mask's sheet (portrait, stats, formula, appearance, faction, masks, motto, profile, powers, Maskomatics, hexagram, mini-stories, Krewsmatics) is a card to pick; the text blocks lie face down, a tap turns one over and takes it, up to three, and the Mask changes expression. *Show all* turns every card over. *Let the Kerema wrap it* saves the tale as a text file. English only. |
 | **FaunInvaders** | The 18 Masks march and drop bombs; each Mask throws in its own way, after its character: Ts'ui Pên's bomb forks into two paths, one real; Honey Buzzard's stops in mid-air and comes back lower; Hátra Lövés's comes back from the ground; Maiden Call's comes to the player who comes to it. A cleared wave is a win. `?fi=classic` in the address brings back the throws of the first version. |
-| **Katabatik** | The die on the console picks a mini-game, each time another one than the last: Konnect4 (against a Mask), Akasztófa (the Hungarian hangman, on a Hungarian keyboard; a vowel counts with its accents or bare; a win brings a few lines of József Attila or a short unsigned quotation to guess), MaskerMind (every peg a Mask, three levels) or Erratik (the memory game, 6 to 18 pairs). |
+| **Katabatik** | The die on the console picks a mini-game, each time another one than the last: Konnect4 (against a Mask), Akasztófa (the Hungarian hangman, on a Hungarian keyboard; a vowel counts with its accents or bare; a win brings a few lines of József Attila or a short unsigned quotation to guess) or Erratik (the memory game, 6 to 18 pairs). |
 | **TVCR** | A television on a tape deck: Motel Sound, the CURATORS tapes and your own YouTube tapes. |
 | **Kamera** | The camera and sound recorder (FotoFauna): photo, video and sound, 2K effekts from 44 photo apps, in 13 families. |
 | **Musik** | A sequencer of 15 to 21 steps, the Masks as figurines on a walnut bench, pads, and a turntable for sound and video. |
@@ -240,7 +240,7 @@ Third-party components:
 - Akasztófa's stanzas: József Attila's poems up to 1928, in verse and in prose (public domain), taken from the [ELTE Poetry Corpus](https://github.com/ELTE-DH/poetry-corpus) (MEK edition) → `kg-hang-ja.json`.
 - SkopoRhogo uses [three.js](https://threejs.org) r128 (MIT).
 - BakuBook reads EPUB, PDF and ZIP with [epub.js](https://github.com/futurepress/epub.js) 0.3.93 (BSD-2-Clause), [PDF.js](https://mozilla.github.io/pdf.js/) 3.11.174 (Apache-2.0) and [JSZip](https://stuk.github.io/jszip/) 3.10.1 (MIT), served from the site.
-- Fonts: Bebas Neue, DM Mono, Press Start 2P, Archivo, and one glyph of Noto Sans Egyptian Hieroglyphs (Honey Buzzard's sign in the Mastermind) (SIL Open Font License), served from the site.
+- Fonts: Bebas Neue, DM Mono, Press Start 2P, Archivo (SIL Open Font License), served from the site.
 
 Characters, images and music: Mauk Tenieb. Motel Sound plays through YouTube.
 

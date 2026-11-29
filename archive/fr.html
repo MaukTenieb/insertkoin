@@ -215,8 +215,7 @@ body:not(.on-home) .info,body:not(.on-home) .foot{display:none}
 .rbt{height:1em;width:.8em;vertical-align:-.12em;margin-right:.35em;overflow:visible}
 #radio-note .jbx{display:block;overflow:visible}#radio-toggle #radio-note{text-shadow:none!important;filter:none!important}
 #radio-toggle .motel-l{color:var(--gold2)!important;font-size:clamp(.62rem,.95vw,.74rem)!important}
-@media (max-width:760px){
-}
+
 .brand{white-space:nowrap}.msg .big{white-space:nowrap}
 @media (max-width:560px){.brand{font-size:19px}.msg{top:4%;padding:8px 12px 10px;gap:6px}.msg .big{font-size:26px}.msg .stats>span{grid-template-columns:3em 44px 1.4em}.msg .stats .bar0{width:44px}.cab b{font-size:.8rem}.bar{gap:6px}#radio-toggle{padding:3px 8px}}
 .hero .heroFx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;mix-blend-mode:screen}
@@ -310,7 +309,7 @@ body:not(.on-home) .info,body:not(.on-home) .foot{display:none}
 #kg-root #chess{overflow-x:hidden}
 #kg-root #chess-players{width:min(100%,560px,66vh)!important;max-width:100%!important;box-sizing:border-box}
 /* the Korhogo panels are made for the whole window: inside the frame they take the frame's size */
-#kg-root :is(#chess,#mem,#konklave-panel,#c4-panel,#pair-panel,#bb-panel,#hang-panel,#mm-panel,#fi-panel,#kapture-overlay,#og-transition){width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;overflow-y:auto}
+#kg-root :is(#chess,#mem,#konklave-panel,#c4-panel,#pair-panel,#bb-panel,#hang-panel,#fi-panel,#kapture-overlay,#og-transition){width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;overflow-y:auto}
 .cframe.loading::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid rgba(201,168,76,.2);border-top-color:var(--gold2);animation:spin .8s linear infinite;z-index:5}
 @keyframes spin{to{transform:rotate(360deg)}}
 :root{--dim:#b0a58c}
@@ -1721,7 +1720,7 @@ function go(k){ac();
   if(k==='skopo')return openCalque('skoporhogo.html','Skoporhogo');
   if(k==='tor'){try{localStorage.setItem('tor.lang',LANG);}catch(e){}return openCalque('tor.html','FaunaTor',null,true);}
   const t={chess:'FAUNA CHESS',erratic:'ERRATIK',faunarratics:'FAUNARRATIK',katabatik:'KATABATIK',kapture:'KAPTURE',vhs:'VHS'}[k];
-  if(k==='katabatik'){const d=document.querySelector('.cab.dice b'),f=d?Math.max(0,DICE.indexOf(d.dataset.d)):Math.floor(Math.random()*6);window.__ikKata=['c4','bb','hang','mm','fi'][f>4?Math.floor(Math.random()*5):f];}
+  if(k==='katabatik'){const d=document.querySelector('.cab.dice b'),f=d?Math.max(0,DICE.indexOf(d.dataset.d)):Math.floor(Math.random()*6);window.__ikKata=['c4','bb','hang','fi','fi'][f>4?Math.floor(Math.random()*5):f];}
   if(t)return openGame(k,t);}
 /* Korhogo games: only the code of the game asked for is loaded (kg/), inside the frame, under the bar */
 function openGame(k,title){clearInterval(cfWatch);if(window.KG)KG.close();$('ctitle').textContent=title;$('cf').hidden=true;$('kg-root').hidden=false;show('calque');

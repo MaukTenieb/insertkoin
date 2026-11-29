@@ -53,15 +53,15 @@
     /* HALL OF KAVE: one card per player (per key), the last version replacing the previous one:
        kind 30078, tags ["d","korhogo-kave"] ["t","korhogo-kave"] ["name",<nickname or initials>], content = the card:
        ka/kb best Kompete! run (Masks beaten, goals let in) · du duels won · fi best FaunInvaders score
-       cl sum of the levels of the chess AIs beaten · er Erratik grids · c4 hg mm Konnect4, Akasztófa, Mastermind wins
+       cl sum of the levels of the chess AIs beaten · er Erratik grids · c4 hg Konnect4, Akasztófa wins
        ko Koins earned since the first visit.
        Points: 100 per Mask of the best run minus 1 per goal let in (0 to 1,800) · 20 per duel · best FaunInvaders score ÷ 10
-       · 50 per chess level beaten · 30 per Erratik grid · 20 per Konnect4, Akasztófa or Mastermind win.
+       · 50 per chess level beaten · 30 per Erratik grid · 20 per Konnect4 or Akasztófa win.
        ko stays on the card and counts zero points since 30 October 2026: a Koin balance lives in the browser, anyone can rewrite it. */
     KAVE: 'korhogo-kave',
     CAP: { ka: 18, kb: 2000, du: 100000, fi: 1708290, cl: 300000, er: 100000, c4: 100000, hg: 100000, mm: 100000, ko: 1000000 },
     points: function (c) {
-      return Math.max(0, Math.min(1800, 100 * c.ka - (c.ka ? c.kb : 0))) + 20 * c.du + Math.floor(c.fi / 10) + 50 * c.cl + 30 * c.er + 20 * (c.c4 + c.hg + c.mm);
+      return Math.max(0, Math.min(1800, 100 * c.ka - (c.ka ? c.kb : 0))) + 20 * c.du + Math.floor(c.fi / 10) + 50 * c.cl + 30 * c.er + 20 * (c.c4 + c.hg);
     },
     card: function (e) {
       if (!e || e.kind !== P.KIND || !e.tags || e.created_at < P.SINCE || P.tag(e, 'd') !== P.KAVE || !P.worked(e)) return null;

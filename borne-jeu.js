@@ -33,7 +33,7 @@
   function fit(){busy=0;var p=panel();
     if(cur&&cur!==p){cur.style.transform='';cur.style.transformOrigin='';cur.classList.remove('b-fit');cur=null;}
     if(!p)return;
-    /* un jeu plus haut que l'écran (pendu, MaskerMind, Sampler) : ses éléments se réduisent ensemble (zoom), le jeu tient entier, centré, sans défilement caché */
+    /* un jeu plus haut que l'écran (pendu, Sampler) : ses éléments se réduisent ensemble (zoom), le jeu tient entier, centré, sans défilement caché */
     [].forEach.call(p.children,function(c){if(c.style.zoom)c.style.zoom='';});
     /* 13 nov. 2026 (critique Impeccable de Musik, P0) : Musik garde sa taille réelle et défile ; la réduction d'ensemble le rendait illisible (11 px affichés à 5 px) */
     /* 13 nov. 2026, 22 h : un agrandissement posé avant l'arrivée de Musik (tablettes, x1,31) rognait 62 px de chaque côté ; Musik le retire */
@@ -67,17 +67,6 @@
       .observe(k,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden']});
     addEventListener('resize',soon);setInterval(soon,1500);}
   hook();
-
-  /* ---------- MaskerMind : Koins et signes échiquéens mêlés, tirés au hasard à chaque partie ---------- */
-  var KOIN={},sig='';
-  function roll(){KOIN={};var names=[].map.call(document.querySelectorAll('#mm-panel button.mm-peg[title]'),function(b){return b.title;});
-    names.forEach(function(n){if(Math.random()<.5)KOIN[n]=1;});if(names.length&&!Object.keys(KOIN).length)KOIN[names[Math.floor(Math.random()*names.length)]]=1;}
-  function paintMM(){var P=document.getElementById('mm-panel');if(!P||!P.getClientRects().length||getComputedStyle(P).display==='none')return;
-    var t=(P.textContent.match(/(\d+)\s*\/\s*\d+/)||[])[1]||'',lv=(document.querySelector('#mm-panel .mm-lv.on')||{}).textContent||'',g=lv+'|'+(t==='1'?'new':'');
-    if(!Object.keys(KOIN).length||(g!==sig&&t==='1'))roll();sig=g;
-    P.querySelectorAll('.mm-peg[title]').forEach(function(e){e.classList.toggle('b-koin',!!KOIN[e.title]);});}
-  setInterval(paintMM,400);
-
 
   /* ---------- Immersion : l'écran seul, en plein écran ; glissés à gauche ou à droite pour changer de programme ---------- */
   var imm=false;
@@ -162,7 +151,7 @@
     function end(e){if(!st||e.pointerId!==st.id)return;var m=st.moved;st=null;stick.classList.remove('b-grip');if(window.__borneTilt)window.__borneTilt(0,0);if(m&&window.__borneSon)window.__borneSon.twang(1);AN.x=AN.y=0;hold([]);
       if(!m){/* 11 nov. 2026 (Mauk Tenieb, 19 h 38, « 1 a et c ») : la mini-manette du pied de la borne reste la manette des jeux ; programme ouvert hors jeu (TV, VHS, BakuBook, photo, 3615…), un appui bref mène au faux wiki */
         if(stick.classList.contains('b-stick-mini')){var gk=window.__borneProg;
-          if(gk&&!/^(puck|korong|chess|erratic|erratik|faunarratics|faunarratik|katabatik|invaders|maskermind|konnect4|akasztofa|c4|bb|hang|mm|fi)$/.test(gk)){setTimeout(function(){location.href='kave/wiki.html'},140);return}}
+          if(gk&&!/^(puck|korong|chess|erratic|erratik|faunarratics|faunarratik|katabatik|invaders|konnect4|akasztofa|c4|bb|hang|fi)$/.test(gk)){setTimeout(function(){location.href='kave/wiki.html'},140);return}}
         press();}}
     stick.addEventListener('pointerup',end,true);stick.addEventListener('pointercancel',end,true);
     stick.addEventListener('click',function(e){e.stopPropagation();},true);}

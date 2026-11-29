@@ -192,7 +192,7 @@ addEventListener('keydown',function(e){var R=document.documentElement;if(!R.hasA
     if(now-(window.__bornePaidAt||0)<1500)return true;        /* ce geste vient de payer la première partie */
     var ok=false;try{ok=P();}catch(_){ok=true;}if(ok)window.__bornePaidAt=now;return ok;};
   function wrap(n){var f=window[n];if(typeof f!=='function'||f._brep)return false;var g=function(){if(!window.__borneReplay())return;return f.apply(this,arguments);};g._brep=1;window[n]=g;return true;}
-  var names=['hangNew','mmNew','mStart','mRestartSame','chStart','chRestart'],t=setInterval(function(){names=names.filter(function(n){return !wrap(n);});if(!names.length)clearInterval(t);},500);
+  var names=['hangNew','mStart','mRestartSame','chStart','chRestart'],t=setInterval(function(){names=names.filter(function(n){return !wrap(n);});if(!names.length)clearInterval(t);},500);
 })();
 
 /* 30 oct. — fronton : sur ordinateur et tablette, le son et PL passent au pied du haut-parleur droit ; l'afficheur du Motel Sound prend toute la largeur du pied du gauche */

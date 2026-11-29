@@ -5,7 +5,7 @@
   Korong! runs on a JavaScript port of PuffleHuck (MIT licence); its notice is in LICENSE.
 -->
 <html lang="fr" class="borne">
-<head><script>/* 22 nov. 2026 (Mauk Tenieb) : anglais par défaut, français si le navigateur est en français ; un choix fait d'un clic passe ensuite en premier */(function(){try{var s=localStorage;if(!s.getItem("ik.lang")){var l="fr";["ik.lang","vdx.lang","tor.lang","obturama.lang"].forEach(function(k){if(!s.getItem(k))s.setItem(k,l)});s.setItem("ik.lang",l)}}catch(e){}})()</script>
+<head><script>/* 22 nov. 2026 (Mauk Tenieb) : anglais par défaut, français si le navigateur est en français ; un choix fait d'un clic passe ensuite en premier */(function(){try{var s=localStorage;if(!s.getItem("ik.lang")){var l=/^fr/i.test(navigator.language||"")?"fr":"en";["ik.lang","vdx.lang","tor.lang","obturama.lang"].forEach(function(k){if(!s.getItem(k))s.setItem(k,l)});s.setItem("ik.lang",l)}}catch(e){}})()</script>
 <script>/* 8 nov. (Mauk Tenieb, 17 h 59) : l'adresse d'Insert Koin ouvre KorhogOS, l'écran-titre ; un lien profond (?p=, ?kap=) va droit au programme ; un retour dans la même visite va droit à la borne ; 13 nov. 2026 (Mauk Tenieb) : l'adresse ouvre toujours l'OS, la borne s'atteint par ?hall=1 */(function(){if(navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)||/[?&](p|kap|hall)=/.test(location.search))return;try{localStorage.setItem('ik.lang','fr')}catch(e){}location.replace('kave/kos.html')})()</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https: wss: data: blob: http://127.0.0.1:* http://localhost:*; frame-src 'self' blob: https://www.youtube-nocookie.com https://www.youtube.com https://bandcamp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:">
 <meta charset="utf-8">
@@ -215,8 +215,6 @@ body:not(.on-home) .info,body:not(.on-home) .foot{display:none}
 .rbt{height:1em;width:.8em;vertical-align:-.12em;margin-right:.35em;overflow:visible}
 #radio-note .jbx{display:block;overflow:visible}#radio-toggle #radio-note{text-shadow:none!important;filter:none!important}
 #radio-toggle .motel-l{color:var(--gold2)!important;font-size:clamp(.62rem,.95vw,.74rem)!important}
-@media (max-width:760px){
-}
 .brand{white-space:nowrap}.msg .big{white-space:nowrap}
 @media (max-width:560px){.brand{font-size:19px}.msg{top:4%;padding:8px 12px 10px;gap:6px}.msg .big{font-size:26px}.msg .stats>span{grid-template-columns:3em 44px 1.4em}.msg .stats .bar0{width:44px}.cab b{font-size:.8rem}.bar{gap:6px}#radio-toggle{padding:3px 8px}}
 .hero .heroFx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;mix-blend-mode:screen}
@@ -319,7 +317,7 @@ body:not(.on-home) .info,body:not(.on-home) .foot{display:none}
 #kg-root #chess{overflow-x:hidden}
 #kg-root #chess-players{width:min(100%,560px,66vh)!important;max-width:100%!important;box-sizing:border-box}
 /* the Korhogo panels are made for the whole window: inside the frame they take the frame's size */
-#kg-root :is(#chess,#mem,#konklave-panel,#c4-panel,#pair-panel,#bb-panel,#hang-panel,#mm-panel,#fi-panel,#kapture-overlay,#og-transition){width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;overflow-y:auto}
+#kg-root :is(#chess,#mem,#konklave-panel,#c4-panel,#pair-panel,#bb-panel,#hang-panel,#fi-panel,#kapture-overlay,#og-transition){width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;overflow-y:auto}
 .cframe.loading::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid color-mix(in srgb,var(--pal-accent,var(--pal-accent,#c9a84c)) 20%,transparent);border-top-color:var(--gold2);animation:spin .8s linear infinite;z-index:5}
 @keyframes spin{to{transform:rotate(360deg)}}
 :root{--dim:#b0a58c}
@@ -1620,7 +1618,7 @@ function fxDraw(c,r,x,y,fw,fh,f){const t=G.t,L=(FXF[r.id]&&FXF[r.id][f|0])||FX[r
 /* some Masks stand lower, so their hind legs go behind the table */
 /* the Masks sit at the far end of the table: scaled to the room (dogXim, a teenager, smaller than the adults) */
 /* 13 nov. 2026 (Mauk Tenieb : « vérifie la taille des Masks, les uns par rapport aux autres ») : tailles d'après l'âge et la stature du tableau THE FAUNA — Poisoned Well enfant de 8-10 ans, dogXim adolescent de 12-14 ans, Maiden Call, Aube, Malika et Naphta femmes, Honey Buzzard très grand, C7H5N3O6 et Silent Pact grands (entre Croisière Noire et Honey Buzzard), Croisière Noire massif, grossi à 1,02 et descendu derrière la table (SINK 20) ; Ts'ui Pên et Aube, larges (ailes, armure), resserrés à 0,74 ; Truce et Hátra Lövés (tête plus grosse que les autres adultes) à 0,78 ; les autres, adultes, à 0,84 */
-const SINK={croisiere_noire:20},BIG={croisiere_noire:1.02,dogxim:.72,poisoned_well:.6,maiden_call:.8,aube:.74,malika:.8,naphta:.8,tsui_pen:.74,truce:.78,hatra_loves:.78,c7h5n3o6:.96,silent_pact:.96,honey_buzzard:1},SIZE=1.25;
+const SINK={croisiere_noire:20,poisoned_well:-30,dogxim:-20}/* 21 nov. 2026 (Mauk Tenieb, « 1a ») : l'enfant et l'adolescent gardent leur taille, haussés comme sur une chaise ; tête et épaules au-dessus du palet */,BIG={croisiere_noire:1.02,dogxim:.72,poisoned_well:.6,maiden_call:.8,aube:.74,malika:.8,naphta:.8,tsui_pen:.74,truce:.78,hatra_loves:.78,c7h5n3o6:.96,silent_pact:.96,honey_buzzard:.98,auvergne:.88,cadaver_synod:.92,plague_of_justinian:.94,grand_colonel:.9,unkle_maukie:.86},SIZE=.88;/* 21 nov. 2026 (Mauk Tenieb : « personnages coupés en haut ») : les cinq Masks sans taille gardaient l'ancien 1,25 et sortaient du cadre de 31 px ; tailles d'après THE FAUNA (Auvergne homme en gilet, Cadaver Synod catcheur large, Plague of Justinian homme-orage grand, Grand Colonel officier, Unkle Maukie shérif de 60-65 ans), tête à 0,98 au plus pour rester dans le cadre */
 function portrait(c,ox){const r=G.r;if(!r.sheet)return;const e=G.e,f=faceNow(),fw=r.fw,fh=r.fh,t=G.t;
   const stoic=r.sig==='silent';let sink=0;if(!stoic){if(G.hitT>0)sink+=2;if(e.down>0)sink+=8;}
   const lag=e.player_score-e.opponent_score;if(!stoic)sink+=Math.max(0,Math.min(8,lag));
@@ -1629,7 +1627,7 @@ function portrait(c,ox){const r=G.r;if(!r.sheet)return;const e=G.e,f=faceNow(),f
   const x=Math.round(W/2-fw/2+ox),y=Math.round(BASE-fh+sink-Math.min(12,Math.max(0,118-fh))+(SINK[r.id]||0));
   c.save();c.beginPath();c.rect(0,0,W,CLIP);c.clip();
   {const breath=1+.009*Math.sin(t*1.7),sc=(BIG[r.id]||SIZE)*(stoic?1:(e.mode==='hit'?1.05:1)*(G.hitT>0?.96:1)*(G.face===4&&G.faceT>0?1.03:1)),rot=stoic?0:.006*Math.sin(t*.7)+(G.face===6?-.03:0)+(G.face===7&&G.faceT>0?.04*Math.sin(t*30):0)+(lag>=5?.05:0);
-   c.translate(W/2,BASE);c.rotate(rot);c.scale(sc,sc*breath);c.translate(-W/2,-BASE);}
+   const cap=(BASE-1)/Math.max(1,BASE-y),sx=Math.min(sc,cap/breath);/* 21 nov. 2026 : la tête reste dans le cadre, même au coup et à la respiration */c.translate(W/2,BASE);c.rotate(rot);c.scale(sx,sx*breath);c.translate(-W/2,-BASE);}
   c.globalAlpha=.35;c.drawImage(r.shadow,f*fw*r.k,0,fw*r.k,fh*r.k,x+7,y-3,fw,fh);c.globalAlpha=1;
   /* bioluminescence, behind the figure: now and then the silhouette glows in the character's colour (always, faintly, for Poisoned Well) */
   const bl=(FX[r.id]||[]).some(q=>q.k==='aura')?.35+.25*Math.sin(t*2):Math.max(0,Math.sin((t%9)/9*TAU*1)-.7)*2.2;
@@ -1785,7 +1783,7 @@ function go(k){if(window.__borneGo&&window.__borneGo(k))return;ac();
   if(k==='skopo')return openCalque('skoporhogo.html','SkopoRhogo');
   if(k==='tor'){try{localStorage.setItem('tor.lang',LANG);}catch(e){}return openCalque('tor.html','FaunaTor',null,true);}
   const t={chess:'FAUNA CHESS',erratic:'ERRATIK',faunarratics:'FAUNARRATIK',katabatik:'KATABATIK',kapture:'KAPTURE',vhs:'VHS'}[k];
-  if(k==='katabatik'){const d=document.querySelector('.cab.dice b'),f=d?Math.max(0,DICE.indexOf(d.dataset.d)):Math.floor(Math.random()*6);window.__ikKata=['c4','bb','hang','mm','fi'][f>4?[0,2,4][Math.floor(Math.random()*3)]:f];}
+  if(k==='katabatik'){const d=document.querySelector('.cab.dice b'),f=d?Math.max(0,DICE.indexOf(d.dataset.d)):Math.floor(Math.random()*6);/* 29 nov. 2026 : ⚃ (dé de la borne) et ⚄ (dé d'accueil) mènent tous deux à FaunInvaders */window.__ikKata=['c4','bb','hang','fi','fi'][f>4?[0,2,3][Math.floor(Math.random()*3)]:f];}
   if(t)return openGame(k,t);}
 /* Korhogo games: only the code of the game asked for is loaded (kg/), inside the frame, under the bar */
 function openGame(k,title){window.__borneGame&&window.__borneGame(k);clearInterval(cfWatch);if(window.KG)KG.close();$('ctitle').textContent=title;$('cf').hidden=true;$('kg-root').hidden=false;show('calque');
@@ -1927,7 +1925,7 @@ TILES.forEach((c,i)=>{const h=c.querySelector('.hit');c.style.setProperty('--i',
 /* Katabatik: the die is thrown on the tile — ⚀ ⚁ ⚂ ⚃ ⚄ name the game, ⚅ throws it again.
    Each throw lands on a face other than the previous throw's and other than the last game played (kept across visits). */
 const dieMem={get(k){try{const v=localStorage.getItem('ik.die.'+k);return v==null?-1:+v;}catch(e){return -1;}},set(k,v){try{localStorage.setItem('ik.die.'+k,String(v));}catch(e){}}};
-function dieFace(){const ban=[dieMem.get('throw'),dieMem.get('game')],ok=[0,2,4,5].filter(f=>ban.indexOf(f)<0);/* 12 nov. (Mauk Tenieb) : Musik (⚁) sort du dé, MaskerMind (⚃) aussi */let f=ok[Math.floor(Math.random()*ok.length)];
+function dieFace(){const ban=[dieMem.get('throw'),dieMem.get('game')],ok=[0,2,4,5].filter(f=>ban.indexOf(f)<0);/* 12 nov. (Mauk Tenieb) : Musik (⚁) sort du dé */let f=ok[Math.floor(Math.random()*ok.length)];
   try{const a=new Uint32Array(1);crypto.getRandomValues(a);f=ok[a[0]%ok.length];}catch(e){}dieMem.set('throw',f);if(f<5)dieMem.set('game',f);return f;}
 function throwDie(c,h){if(c._busy)return;c._busy=true;clearInterval(c._roll);ac();const b=c.querySelector('b');
   let d=c.querySelector('.bigdie');if(!d){d=document.createElement('span');d.className='bigdie';d.setAttribute('aria-hidden','true');c.appendChild(d);}

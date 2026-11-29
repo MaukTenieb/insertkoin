@@ -31,7 +31,7 @@ The 3615 shows the twenty best players of all the games, one total per key. Each
 | FaunInvaders | best score | score ÷ 10 |
 | Fauna Chess | levels of the AIs beaten (1 to 3) | 50 per level |
 | Erratik | grids finished | 30 each |
-| Konnect4, Akasztófa, Mastermind | wins | 20 each |
+| Konnect4, Akasztófa | wins | 20 each |
 | Koins | Koins earned since the first visit | zero points since 30 October 2026: each browser holds and rewrites its own balance |
 
 `palmares-rules.js` gives the ranges and the formula (`card`, `points`, `hall`); the hourly routine writes the twenty to `palmares.json` under `kave`.

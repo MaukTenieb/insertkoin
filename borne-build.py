@@ -121,7 +121,7 @@ i = k.rfind("</body>")
 k = k[:i] + '<script src="borne-skopo.js"></script>\n' + k[i:]
 wr("skoporhogo-borne.html", k)
 # noms canoniques (KorhoBidule, FaunMachin) : appliqués aux pages de la borne et aux copies qu'elle affiche
-CANON = {"Photofauna": "FotoFauna", "PHOTOFAUNA": "FOTOFAUNA", "Korhoname": "KorhoName", "Skoporhogo": "SkopoRhogo", "Mastermind": "MaskerMind", "MASTERMIND": "MASKERMIND"}
+CANON = {"Photofauna": "FotoFauna", "PHOTOFAUNA": "FOTOFAUNA", "Korhoname": "KorhoName", "Skoporhogo": "SkopoRhogo"}
 def canon(t):
     for a, b in CANON.items():
         t = t.replace(a, b)

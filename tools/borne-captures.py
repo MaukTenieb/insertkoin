@@ -7,7 +7,7 @@ from playwright.async_api import async_playwright
 URL, O = sys.argv[1], sys.argv[2]
 PF = sys.argv[3].split(',') if len(sys.argv) > 3 else ['1366x768', '390x844', '844x390']
 HOME = [(1920,1080,False),(1440,900,False),(1366,768,False),(1180,820,True),(820,1180,True),(390,844,True),(360,740,True),(844,390,True)]
-PROGS = [('go','puck'),('go','chess'),('kata','fi'),('go','faunarratics'),('kata','erratic'),('kata','c4'),('kata','hang'),('kata','mm'),
+PROGS = [('go','puck'),('go','chess'),('kata','fi'),('go','faunarratics'),('kata','erratic'),('kata','c4'),('kata','hang'),
          ('go','fauneye'),('go','vhs'),('go','photo'),('kata','bb'),('kata','diktat'),('go','terminal'),('go','skopo'),('go','repo'),('go','tor')]
 INIT = "try{localStorage.setItem('ik.koins','40')}catch(e){}"
 async def ctx(b, W, H, M):

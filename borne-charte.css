@@ -8,17 +8,17 @@
 html.borne.b-charte{--ch-ink:#f3e8d2;--ch-dim:#c4b9a4;--ch-acc:#ffa726;--ch-acc-ink:#1a0f05;--ch-line:rgba(255,167,38,.45);--ch-title:#ffe3a0}
 
 /* ---------- accents des groupes ---------- */
-html.b-charte #kg-root :is(#chess,#mem,#konklave-panel,#c4-panel,#bb-panel,#hang-panel,#mm-panel,#fi-panel),html.b-charte #select{--nc:#ffa726}
+html.b-charte #kg-root :is(#chess,#mem,#konklave-panel,#c4-panel,#bb-panel,#hang-panel,#fi-panel),html.b-charte #select{--nc:#ffa726}
 html.b-charte #kg-root #vhs{--nc:#e2c27a}
-html.b-charte #kg-root :is(#chess,#mem,#konklave-panel,#c4-panel,#bb-panel,#hang-panel,#mm-panel,#fi-panel,#vhs){--ch-acc:var(--nc)}
+html.b-charte #kg-root :is(#chess,#mem,#konklave-panel,#c4-panel,#bb-panel,#hang-panel,#fi-panel,#vhs){--ch-acc:var(--nc)}
 
 /* ---------- fond commun : DM Mono, encre claire ---------- */
 html.b-charte #kg-root{font-family:'DM Mono',ui-monospace,monospace}
 html.b-charte #kg-root :is(input,textarea,select){font-family:'DM Mono',ui-monospace,monospace!important;font-size:13px!important}
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel,#konklave-panel,#c4-panel,#bb-panel,#hang-panel){color:var(--ch-ink);font-family:'DM Mono',ui-monospace,monospace}
+html.b-charte #kg-root :is(#chess,#mem,#konklave-panel,#c4-panel,#bb-panel,#hang-panel){color:var(--ch-ink);font-family:'DM Mono',ui-monospace,monospace}
 
 /* ---------- titres ---------- */
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel) :is(h1,h2),
+html.b-charte #kg-root :is(#chess,#mem) :is(h1,h2),
 html.b-charte #kg-root #konklave-panel :is(h1,h2,.kk-title,.kk-top-title),
 html.b-charte #kg-root #hang-gift .hang-work{font-weight:400!important;color:var(--ch-title)!important;
   }
@@ -26,9 +26,9 @@ html.b-charte #kg-root #hang-gift .hang-work{font-weight:400!important;color:var
 html.b-charte #kg-root #konklave-panel [style*="Bebas"]{color:var(--ch-title)!important;text-shadow:0 0 14px color-mix(in srgb,var(--pal-accent,var(--pal-accent,#ffa726)) 55%,transparent),0 2px 0 #000}
 
 /* ---------- libellés et textes secondaires : 13 px, atténués lisibles ---------- */
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel) :is(.ch-sel-label,.sub,.m-stat,.ch-player,.w-sub,.w-score),
-html.b-charte #kg-root :is(#chess-status,#chess-over p,#m-scores,#m-hud,#hang-title,#hang-cat,#hang-motto,#bb-motto,#bb-bpm-lbl,#mm-status,#hang-status){font-family:'DM Mono',ui-monospace,monospace!important;font-size:13px!important;letter-spacing:.14em!important;color:var(--ch-dim)!important;opacity:1!important}
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel) :is(.ch-sel-label,.sub,.m-stat,.ch-player,.w-sub,.w-score),html.b-charte #kg-root :is(#hang-title,#hang-cat){text-transform:uppercase}
+html.b-charte #kg-root :is(#chess,#mem) :is(.ch-sel-label,.sub,.m-stat,.ch-player,.w-sub,.w-score),
+html.b-charte #kg-root :is(#chess-status,#chess-over p,#m-scores,#m-hud,#hang-title,#hang-cat,#hang-motto,#bb-motto,#bb-bpm-lbl,#hang-status){font-family:'DM Mono',ui-monospace,monospace!important;font-size:13px!important;letter-spacing:.14em!important;color:var(--ch-dim)!important;opacity:1!important}
+html.b-charte #kg-root :is(#chess,#mem) :is(.ch-sel-label,.sub,.m-stat,.ch-player,.w-sub,.w-score),html.b-charte #kg-root :is(#hang-title,#hang-cat){text-transform:uppercase}
 html.b-charte #kg-root #mem .m-stat b{color:var(--ch-acc)!important}
 html.b-charte #kg-root #hang-mask{text-shadow:0 0 1px #000,0 0 10px rgba(255,255,255,.18)}
 html.b-charte #kg-root #hang-gift cite,html.b-charte #kg-root #hang-gift .hang-wq{font-size:12px!important;color:var(--ch-dim)!important}
@@ -39,8 +39,8 @@ html.b-charte #kg-root #chess-log .cm.b{color:#9fb4f0!important}
 html.b-charte #kg-root :is(#chess,#mem) .motel-bar-note,html.b-charte #kg-root :is(#chess,#mem) .motel-bar span{font-size:12px!important;color:var(--ch-dim)!important}
 
 /* ---------- boutons ---------- */
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel) :is(.ch-sel-btn,.ch-go-btn,.m-btn,.w-btn,.mm-lv),
-html.b-charte #kg-root :is(#ch-kerema-btn,#m-quit,#mm-ok,#hang-again,#bb-play-btn,#bb-controls button,#c4-panel>button,#hang-panel>button,#mm-panel>button),
+html.b-charte #kg-root :is(#chess,#mem) :is(.ch-sel-btn,.ch-go-btn,.m-btn,.w-btn),
+html.b-charte #kg-root :is(#ch-kerema-btn,#m-quit,#hang-again,#bb-play-btn,#bb-controls button,#c4-panel>button,#hang-panel>button),
 html.b-charte #kg-root #konklave-panel :is(.kk-big,.kk-ghost,.kk-add,.kk-hand,.kk-fork-btn,.kk-redeal,.kk-exit){min-height:44px!important;min-width:96px;padding:0 18px!important;box-sizing:border-box;
   color:var(--ch-ink)!important;
   font-family:'DM Mono',ui-monospace,monospace!important;font-size:13px!important;font-weight:400!important;letter-spacing:.14em!important;text-transform:uppercase!important;line-height:1.2!important;
@@ -49,13 +49,12 @@ html.b-charte #kg-root #konklave-panel :is(.kk-hand,.kk-ghost){text-transform:no
 html.b-charte #kg-root #konklave-panel .kk-exit{min-width:44px;padding:0 12px!important}
 html.b-charte #kg-root #konklave-panel .kk-count{font-family:'DM Mono',ui-monospace,monospace!important;font-size:12.5px!important;color:var(--ch-dim)!important;letter-spacing:.14em!important}
 html.b-charte #kg-root #konklave-panel :is(.kk-big,.kk-ghost,.kk-add,.kk-hand,.kk-fork-btn,.kk-redeal,.kk-exit):disabled,html.b-charte #kg-root #konklave-panel .kk-add[disabled]{opacity:.55!important;cursor:default}
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel) :is(.ch-sel-btn,.ch-go-btn,.m-btn,.w-btn,.mm-lv):hover,
-html.b-charte #kg-root :is(#ch-kerema-btn,#m-quit,#mm-ok,#hang-again,#bb-play-btn,#bb-controls button):hover,
+html.b-charte #kg-root :is(#chess,#mem) :is(.ch-sel-btn,.ch-go-btn,.m-btn,.w-btn):hover,
+html.b-charte #kg-root :is(#ch-kerema-btn,#m-quit,#hang-again,#bb-play-btn,#bb-controls button):hover,
 html.b-charte #kg-root #konklave-panel :is(.kk-big,.kk-ghost,.kk-add,.kk-hand,.kk-fork-btn,.kk-redeal,.kk-exit):not(:disabled):hover{background:color-mix(in srgb,var(--ch-acc) 14%,transparent)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 14px color-mix(in srgb,var(--ch-acc) 35%,transparent)!important}
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel) :is(.mm-lv.on,.ch-player.active,.m-btn.on,.ch-sel-btn.on),
-html.b-charte #kg-root #konklave-panel :is(.kk-chip.on),
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel,#hang-panel,#bb-panel,#konklave-panel) button:not(.mm-peg):not(.hang-key):not(.sq):active{background:var(--ch-acc)!important;color:var(--ch-acc-ink)!important;border-color:var(--ch-acc)!important;box-shadow:0 0 16px color-mix(in srgb,var(--ch-acc) 55%,transparent)!important}
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel) .m-btn :is(small,span,em){color:inherit!important;opacity:.85!important;font-size:12px!important}
+html.b-charte #kg-root :is(#chess,#mem) :is(.ch-player.active,.m-btn.on,.ch-sel-btn.on),
+html.b-charte #kg-root #konklave-panel :is(.kk-chip.on){background:var(--ch-acc)!important;color:var(--ch-acc-ink)!important;border-color:var(--ch-acc)!important;box-shadow:0 0 16px color-mix(in srgb,var(--ch-acc) 55%,transparent)!important}
+html.b-charte #kg-root :is(#chess,#mem) .m-btn :is(small,span,em){color:inherit!important;opacity:.85!important;font-size:12px!important}
 html.b-charte #kg-root #chess .ch-player{min-height:0!important;padding:.35em .8em!important}
 /* les touches de jeu (lettres du pendu, onglets à dés) : même filet, taille du clavier */
 html.b-charte #kg-root .hang-key{font-family:'DM Mono',ui-monospace,monospace!important;font-size:15px!important;color:var(--ch-ink)!important;border:1px solid var(--ch-line)!important;border-radius:4px!important}
@@ -102,32 +101,32 @@ html.b-charte #kg-root #vhs .vhs-tape.vhs-tape-k .vhs-tape-count{color:#4d473a!i
 
 /* ---------- la console en appareil Minitel : « online » à l'encre sur la crème ---------- */
 html.b-charte[data-mode=device][data-habit=minitel] .b-online,html.b-charte[data-mode=device][data-habit=minitel] .b-online b{color:#3a3026!important}
-html.b-charte #kg-root #mm-panel .mm-fb .mm-no{color:#d0d0d0!important}
+
 html.b-charte #kg-root #mem .card-f-name{font-size:clamp(12px,1.6vw,.85rem)!important}
 html.b-charte #kg-root #konklave-panel #kk-counter{font-size:13px!important;opacity:1!important;color:var(--ch-dim)!important}
 html.b-charte #kg-root #bb-panel #bb-motto{font-size:12px!important;letter-spacing:.06em!important;line-height:1.35!important;min-height:0!important}
 
 /* ---------- charte d'arcade (DA.md) : titres en Press Start 2P, ombre portée en escalier ; boutons pleins et biseautés ; curseur ▶ qui clignote sur la sélection ---------- */
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel) :is(h1,h2),
+html.b-charte #kg-root :is(#chess,#mem) :is(h1,h2),
 html.b-charte #kg-root #konklave-panel :is(h1,h2,.kk-title,.kk-top-title),
 html.b-charte #kg-root #hang-gift .hang-work{font-family:'Press Start 2P',monospace!important;letter-spacing:.02em!important;line-height:1.25!important;
   text-shadow:3px 3px 0 #6b2a00,6px 6px 0 rgba(0,0,0,.6),0 0 16px color-mix(in srgb,var(--pal-accent,var(--pal-accent,#ffa726)) 45%,transparent)!important}
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel) :is(h1,h2){font-size:clamp(20px,3.1vw,46px)!important}
+html.b-charte #kg-root :is(#chess,#mem) :is(h1,h2){font-size:clamp(20px,3.1vw,46px)!important}
 html.b-charte #kg-root #konklave-panel :is(.kk-title,.kk-top-title){font-size:clamp(13px,1.3vw,18px)!important}
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel) :is(.ch-sel-btn,.ch-go-btn,.m-btn,.w-btn,.mm-lv),
-html.b-charte #kg-root :is(#ch-kerema-btn,#m-quit,#mm-ok,#hang-again,#bb-play-btn,#bb-controls button,#c4-panel>button,#hang-panel>button,#mm-panel>button),
+html.b-charte #kg-root :is(#chess,#mem) :is(.ch-sel-btn,.ch-go-btn,.m-btn,.w-btn),
+html.b-charte #kg-root :is(#ch-kerema-btn,#m-quit,#hang-again,#bb-play-btn,#bb-controls button,#c4-panel>button,#hang-panel>button),
 html.b-charte #kg-root #konklave-panel :is(.kk-big,.kk-ghost,.kk-add,.kk-hand,.kk-fork-btn,.kk-redeal,.kk-exit){position:relative;border:2px solid color-mix(in srgb,var(--ch-acc) 55%,#000)!important;border-radius:3px!important;
   background:linear-gradient(180deg,#2d2218 0%,#1b140d 55%,#120d08 100%)!important;
   box-shadow:inset 0 2px 0 rgba(255,235,200,.16),inset 0 -3px 0 rgba(0,0,0,.55),0 3px 0 #000,0 5px 8px rgba(0,0,0,.45)!important;transition:transform .05s,box-shadow .05s,background .12s!important}
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel) :is(.ch-sel-btn,.ch-go-btn,.m-btn,.w-btn,.mm-lv):is(:hover,:focus-visible),
-html.b-charte #kg-root :is(#ch-kerema-btn,#m-quit,#mm-ok,#hang-again,#bb-play-btn,#bb-controls button):is(:hover,:focus-visible),
+html.b-charte #kg-root :is(#chess,#mem) :is(.ch-sel-btn,.ch-go-btn,.m-btn,.w-btn):is(:hover,:focus-visible),
+html.b-charte #kg-root :is(#ch-kerema-btn,#m-quit,#hang-again,#bb-play-btn,#bb-controls button):is(:hover,:focus-visible),
 html.b-charte #kg-root #konklave-panel :is(.kk-big,.kk-ghost,.kk-add,.kk-fork-btn,.kk-redeal):not(:disabled):is(:hover,:focus-visible){border-color:var(--ch-acc)!important;outline:0!important;
   background:linear-gradient(180deg,color-mix(in srgb,var(--ch-acc) 22%,#2d2218) 0%,#1b140d 60%)!important;box-shadow:inset 0 2px 0 rgba(255,235,200,.22),inset 0 -3px 0 rgba(0,0,0,.55),0 3px 0 #000,0 0 14px color-mix(in srgb,var(--ch-acc) 40%,transparent)!important}
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel) :is(.ch-sel-btn,.ch-go-btn,.m-btn,.w-btn,.mm-lv):is(:hover,:focus-visible)::before,
-html.b-charte #kg-root :is(#ch-kerema-btn,#mm-ok,#hang-again,#bb-play-btn):is(:hover,:focus-visible)::before,
+html.b-charte #kg-root :is(#chess,#mem) :is(.ch-sel-btn,.ch-go-btn,.m-btn,.w-btn):is(:hover,:focus-visible)::before,
+html.b-charte #kg-root :is(#ch-kerema-btn,#hang-again,#bb-play-btn):is(:hover,:focus-visible)::before,
 html.b-charte #kg-root #konklave-panel :is(.kk-big):is(:hover,:focus-visible)::before{content:"▶";position:absolute;left:-1.6em;top:50%;transform:translateY(-50%);font:12px/1 'Press Start 2P',monospace;color:var(--ch-acc);text-shadow:0 0 8px var(--ch-acc);animation:bcur 1s steps(1) infinite}
 @keyframes bcur{50%{opacity:0}}
-html.b-charte #kg-root :is(#chess,#mem,#mm-panel,#hang-panel,#bb-panel,#konklave-panel) button:not(.mm-peg):not(.hang-key):not(.sq):active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 1px 0 #000!important}
+
 @media (prefers-reduced-motion:reduce){html.b-charte #kg-root button::before{animation:none!important}}
 /* VHS : le tri des cassettes en commande de la machine, plus en menu natif du navigateur (audit it. 1, i1) */
 html.b-charte .vhs-find-sort{-webkit-appearance:none;appearance:none;min-height:44px;padding:0 34px 0 12px;border:1px solid rgba(255,190,90,.35);border-radius:3px;background:#0d0b08 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23ffb54a'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--pal-accent,#ffb54a);font:500 12px/1 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
