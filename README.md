@@ -49,7 +49,7 @@ Insert Koin is a network of Kaves: places of the Korhogo world, the world of the
 
 ## A visit
 
-The address opens KorhogOS, the desktop of the motel, in one of four period skins (Windows 95, Mac OS 8, Raspberry Pi, CDE). Its icons lead to the places of the motel: Arkade, the TV of the room, the Video Kave, the Desk and the wiki. A deep link (`?p=<program>`, `?hall=1`, `?kap=1`) goes straight to the cabinet; so do search engines and other robots.
+The address opens KorhogOS, the desktop of the motel, in one of four period skins (Windows 95, Mac OS 8, Raspberry Pi, CDE). Its icons lead to the places of the motel: Arkade, the TV of the room, the Video Kave, the Desk and the wiki. A deep link (`?p=<program>`, `?hall=1`, `?kap=1`) goes straight to the cabinet; so do search engines and other robots. From the desktop, a game opens in a window of KorhogOS; a machine of FaunEye (TVCR, Kamera, Musik, StudioRhogo, BakuBook) opens in the cabinet, on its large screen, next to the bridges between machines.
 
 ## Arkade, the cabinet
 
@@ -105,7 +105,7 @@ In the VHS deck, the key ♡ puts the track playing into the visitor's own casse
 
 - One Koin opens a game (a Korong! duel or run, a Korhogo game). The machines (3615, VHS, FotoFauna, FaunaTor, SkopoRhogo, Reporhogo) and Motel Sound are free.
 - Every win, in any game, brings one Koin. A win rains Koins on the screen.
-- In the 3615: 3 Koins at the first connection of the day to 3615 KOINS, then 1 per hour, 10 a day at most; 1 per Fauna profile read to its last page; 1 per message sent, 5 a day at most.
+- In the 3615: 3 Koins at the first connection of the day to 3615 KOINS, then 1 per connection an hour at least after the previous one, 10 a day at most; 1 per Fauna profile read to its last page, once per profile; 1 per message sent, in a Kave or privately, 5 a day at most.
 - At 0, one Koin comes back after 60 seconds.
 - The 3615 shares the balance (same address, `ik.koins` in the browser).
 
