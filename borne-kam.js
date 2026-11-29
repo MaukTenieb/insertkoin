@@ -8,11 +8,21 @@
     var bs=modes.querySelectorAll('button');if(bs.length<3)return;
     var d=document.createElement('button');d.type='button';d.className='kam-dial';
     d.setAttribute('aria-label',(document.documentElement.lang==='fr')?'Molette':'Dial');
+    /* 29 nov. 2026 : quatrième cran, Vidéo ; un caméscope filme sans passer par le tiroir */
+    var kv=function(v){return document.querySelector('#kPv button[data-v="'+v+'"]');};
+    var vb=null;if(kv('video')){vb=document.createElement('button');vb.type='button';vb.dataset.ff='video';
+      vb.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-vid"/></svg>';
+      var lv=(document.documentElement.lang==='fr')?'Vidéo':'Video';vb.setAttribute('aria-label',lv);vb.title=lv;
+      vb.onclick=function(){var b=kv('video');if(b)b.click();};modes.appendChild(vb);
+      [].forEach.call(bs,function(b){b.addEventListener('click',function(){var p=kv('photo');if(vid()&&p)p.click();});});}
+    function vid(){var b=kv('video');return !!(b&&b.getAttribute('aria-pressed')==='true');}
+    var ALL=vb?[].slice.call(bs).concat(vb):[].slice.call(bs);
     modes.appendChild(d);
-    function cur(){for(var i=0;i<bs.length;i++)if(bs[i].getAttribute('aria-pressed')==='true')return i;return 1;}
-    function sync(){d.dataset.c=String(cur());}
-    d.onclick=function(){bs[(cur()+1)%bs.length].click();sync();};
-    new MutationObserver(sync).observe(modes,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});sync();
+    function cur(){if(vb&&vid())return ALL.length-1;for(var i=0;i<bs.length;i++)if(bs[i].getAttribute('aria-pressed')==='true')return i;return 1;}
+    function sync(){var c=String(cur());if(d.dataset.c!==c)d.dataset.c=c;if(vb){var v=vid(),pv=String(v);if(vb.getAttribute('aria-pressed')!==pv)vb.setAttribute('aria-pressed',pv);[].forEach.call(bs,function(b){if(v!==b.hasAttribute('data-off')){if(v)b.setAttribute('data-off','');else b.removeAttribute('data-off');}});}}
+    d.onclick=function(){ALL[(cur()+1)%ALL.length].click();sync();};
+    new MutationObserver(sync).observe(modes,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+    var kp=document.getElementById('kPv');if(kp)new MutationObserver(sync).observe(kp,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});sync();
   }
   /* REC : déclenche comme un appui sur l'écran ; rouge vif tant que l'écran affiche REC */
   function rec(){

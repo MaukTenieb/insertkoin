@@ -70,10 +70,16 @@ html body .pvMode.ff-modes button:not(.kam-dial)[aria-pressed=true]{color:#ffb84
 html body .pvMode.ff-modes button:nth-of-type(1){left:0;top:46px}
 html body .pvMode.ff-modes button:nth-of-type(2){left:53px;top:0}
 html body .pvMode.ff-modes button:nth-of-type(3){right:0;top:46px}
+/* 29 nov. 2026 : quatre crans (une, superposer, pellicule, vidéo) en éventail au-dessus de la molette */
+html body .pvMode.ff-modes:has(button[data-ff=video]) button:nth-of-type(2){left:22px;top:6px}
+html body .pvMode.ff-modes:has(button[data-ff=video]) button:nth-of-type(3){left:84px;right:auto;top:6px}
+html body .pvMode.ff-modes button[data-ff=video]{right:0;left:auto;top:46px}
+html body .pvMode.ff-modes button[data-off][aria-pressed=true]{color:#8f897d!important;filter:none}
 html body .pvMode .kam-dial{position:absolute;left:47px;top:38px;width:56px;height:56px;padding:0;border:0;border-radius:50%;cursor:pointer;
   background:url(kave/a/kam/dial.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.8));
   transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
 .kam-dial[data-c="0"]{transform:rotate(-90deg)}.kam-dial[data-c="2"]{transform:rotate(90deg)}
+.ff-modes:has(button[data-ff=video]) .kam-dial[data-c="1"]{transform:rotate(-30deg)}.ff-modes:has(button[data-ff=video]) .kam-dial[data-c="2"]{transform:rotate(30deg)}.kam-dial[data-c="3"]{transform:rotate(90deg)}
 
 /* bouton REC : le déclencheur, à côté de la molette ; rouge vif pendant l'enregistrement */
 html body #ctrl #shutterRow:not([hidden]){display:flex!important;align-items:center!important;flex-wrap:nowrap!important;justify-content:center!important;gap:22px!important}
