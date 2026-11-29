@@ -45,6 +45,8 @@ jobs:
           wasm-pack build webtor-wasm --target web --release
           cp webtor-wasm/pkg/webtor_wasm.js      "$GITHUB_WORKSPACE/tor-web.js"
           cp webtor-wasm/pkg/webtor_wasm_bg.wasm "$GITHUB_WORKSPACE/tor-web_bg.wasm"
+          # an error event without a message (a refused Snowflake WebSocket) crashed the glue: read it as an empty string
+          sed -i "s/const ret = arg1.message;/const ret = String(arg1.message ?? '');/g" "$GITHUB_WORKSPACE/tor-web.js"
 
       - name: Onion client
         if: steps.need.outputs.go == 'yes'
@@ -56,6 +58,8 @@ jobs:
           wasm-pack build crates/webtor-wasm --release --target web
           cp crates/webtor-wasm/pkg/webtor_wasm.js      "$GITHUB_WORKSPACE/tor-onion.js"
           cp crates/webtor-wasm/pkg/webtor_wasm_bg.wasm "$GITHUB_WORKSPACE/tor-onion_bg.wasm"
+          # an error event without a message (a refused Snowflake WebSocket) crashed the glue: read it as an empty string
+          sed -i "s/const ret = arg1.message;/const ret = String(arg1.message ?? '');/g" "$GITHUB_WORKSPACE/tor-onion.js"
 
       - name: Licences
         if: steps.need.outputs.go == 'yes'

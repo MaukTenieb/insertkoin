@@ -1098,7 +1098,7 @@ function __wbg_get_imports() {
         return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
     };
     imports.wbg.__wbg_message_0ff7f09380783844 = function(arg0, arg1) {
-        const ret = arg1.message;
+        const ret = String(arg1.message ?? '');
         const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len1 = WASM_VECTOR_LEN;
         getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
