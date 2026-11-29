@@ -1780,8 +1780,6 @@ function go(k){if(window.__borneGo&&window.__borneGo(k))return;ac();
   if(k==='photo'){photoLang();return openCalque('fotofauna.html','Kamera');}
   if(k==='repo')return openCalque('reporhogo.html','Reporhogo');
   if(k==='skopo')return openCalque('skoporhogo.html','SkopoRhogo');
-  /* 29 nov. 2026 (Mauk Tenieb) : Kabine, alias KorhoBot, alias BotRhogo, un jeu KorhoBot ; une Koin le crédit, sinon la chambre où sa borne attend */
-  if(k==='kabine'||k==='korhobot'||k==='botrhogo'){const n=k==='korhobot'?'KorhoBot':k==='botrhogo'?'BotRhogo':(new URLSearchParams(location.search).get('kn')||'Kabine');if(!pay())return openCalque('skoporhogo.html','SkopoRhogo');return openCalque('/kabine/?kn='+n,n);}
   if(k==='tor'){try{localStorage.setItem('tor.lang',LANG);}catch(e){}return openCalque('tor.html','FaunaTor',null,true);}
   const t={chess:'FAUNA CHESS',erratic:'ERRATIK',faunarratics:'FAUNARRATIK',katabatik:'KATABATIK',kapture:'KAPTURE',vhs:'VHS'}[k];
   if(k==='katabatik'){const d=document.querySelector('.cab.dice b'),f=d?Math.max(0,DICE.indexOf(d.dataset.d)):Math.floor(Math.random()*6);/* 29 nov. 2026 : ⚃ (dé de la borne) et ⚄ (dé d'accueil) mènent tous deux à FaunInvaders */window.__ikKata=['c4','bb','hang','fi','fi'][f>4?[0,2,3][Math.floor(Math.random()*3)]:f];}
