@@ -346,9 +346,8 @@ function turn(el,id){if(RM||!el.animate)return;var L=S.foc[0]<.5,o=id==='rayon'?
 function reveal(id){scene=id;warm();turn(SC[id],id);Object.keys(SC).forEach(function(k){SC[k].classList.toggle('on',k===id)});WR.classList.add('live');hs.classList.add('off');cv.classList.add('dim');$('#grain').classList.add('on');
  if(id==='comptoir')comptoir();center();
  setTimeout(function(){if(scene!==id)return;if(id==='rayon'){var b=BOX[inHand?TAPES.indexOf(inHand):0];if(b)b.focus({preventScroll:true})}else $('#tv').focus({preventScroll:true})},RM?0:220)}
-/* 13 nov. 2026 (Mauk Tenieb : « le passage au bureau du fond est trop brusque ») : le comptoir s'ouvre par un fondu au noir */
-var FD=document.createElement('div');FD.style.cssText='position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60;transition:opacity .32s ease';document.body.appendChild(FD);
-window.__vcShow=function(id){show(id)};function show(id){if(false&&id==='comptoir'&&scene==='salle'&&!RM&&!FD.__on){/* 22 nov. : zéro fondu au noir, le comptoir est le fond de l'allée */FD.__on=1;FD.style.opacity='1';setTimeout(function(){busy=false;S.push=1;reveal(id);kick();setTimeout(function(){FD.style.transition='opacity .55s ease';FD.style.opacity='0';setTimeout(function(){FD.style.transition='opacity .32s ease';FD.__on=0},560)},60)},330);return}shut();if(id!=='comptoir')vcClip(false);if(id===scene&&!busy)return;
+/* 22 nov. 2026 : zéro fondu au noir, le comptoir est le fond de l'allée */
+window.__vcShow=function(id){show(id)};function show(id){shut();if(id!=='comptoir')vcClip(false);if(id===scene&&!busy)return;
  if(id==='salle'){scene='salle';busy=false;Object.keys(SC).forEach(function(k){SC[k].classList.remove('on')});WR.classList.remove('live');hs.classList.remove('off');cv.classList.remove('dim');$('#grain').classList.remove('on');tween('push',0,520,eout);hs.focus({preventScroll:true});kick();return}
  if(scene==='salle'&&!RM&&gl){busy=true;S.hlT=[0,0,0];tween('push',1,430,ease,function(){busy=false;if(scene==='salle')reveal(id)});return}
  S.push=1;reveal(id);kick()}
