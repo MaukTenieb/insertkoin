@@ -1402,7 +1402,7 @@ view.addEventListener('pointerup',e=>{ const d=drag; drag=null; if(d&&!d.moved) 
 view.addEventListener('wheel',e=>{ if(/attract=1/.test(location.search)&&!e.ctrlKey)return; e.preventDefault(); const r=view.getBoundingClientRect();
   zoomAt(e.deltaY<0?1.15:1/1.15,((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1); },{passive:false});
 function kabine(){ let P=null; try{ if(parent!==window&&typeof parent.pay==='function'&&typeof parent.openCalque==='function') P=parent; }catch(e){}
-  if(P){ if(P.pay()) P.openCalque('/kabine/','Kabine'); return; }
+  if(P){ const n=Math.random()<.65?'Kabine':'KorhoBot'; if(P.pay()) P.openCalque('/kabine/?kn='+n,n); return; }
   let k=3; try{ const s=localStorage.getItem('ik.koins'); if(s!==null) k=+s||0; }catch(e){}
   if(k<1) return; try{ localStorage.setItem('ik.koins',String(k-1)); }catch(e){} location.href='/kabine/'; }
 function pickAt(e){

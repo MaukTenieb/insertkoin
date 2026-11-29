@@ -11,6 +11,8 @@ var B=/github\.io$/.test(location.hostname)?'https://mauktenieb.github.io/insert
 var here=(location.pathname.split('/').pop()||'').replace(/\?.*/,'');
 /* dans la borne (hall), les lieux sont dans kave/ ; le porte-clé se retire pendant un programme */
 var HALL=!/\/kave\//.test(location.pathname),P=HALL?'kave/':'';if(HALL)here='../';
+/* 29 nov. 2026 : chargé hors d'Insert Koin (Kabine), le porte-clé trouve ses images et ses lieux depuis l'adresse du script */
+var SRC=document.currentScript&&document.currentScript.src;if(SRC&&location.pathname.indexOf(new URL('../',SRC).pathname)!==0)P=new URL('./',SRC).href;
 /* les lieux : un pictogramme par lieu, sur une plaque émaillée */
 var L=[['../','Insert Koin','Insert Koin','borne'],['tv.html','TV','TV','tele'],['videoclub.html','Video Kave','Video Kave','vhs'],['kos.html','KorhogOS','KorhogOS','ordi']];
 /* pictogrammes en aplat, 40 × 40, encre crème ; c = couleur du fond (évidements) */
