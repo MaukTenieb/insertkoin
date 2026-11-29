@@ -1206,3 +1206,8 @@ html body #vhs#vhs#vhs.vhs .vhs-rec-input::placeholder{color:transparent}
 .vhs-tracklist button[aria-current="true"],.vhs-local-list button[aria-current="true"]{color:#ffc061!important;border-left-color:#ffa726!important}
 .vhs-tape.is-active .vhs-tape-count{color:#ffc061}
 .vhs-tape.vhs-tape-k.is-active{outline-color:#ffa726}
+
+/* 29 nov. 2026 : cassettes Hi8, tournées au caméscope — un boîtier noir, plus petit qu'une VHS, posé devant le rang, étiquette blanche */
+.vhs .vhs-shelf-row .vhs-spine.vhs-hi8 .vhs-spine-label{left:14%;width:72%;top:40%;height:56%;transform:none;align-items:center;
+  background:linear-gradient(90deg,#141416,#2c2c31 45%,#111113);border:1px solid #050506;border-radius:2px;box-shadow:0 3px 5px rgba(0,0,0,.75)}
+.vhs .vhs-shelf-row .vhs-spine.vhs-hi8 .vhs-spine-line{transform:rotate(180deg);background:#ece6d4;color:#1d2a6b;font-size:11px;padding:4px 1px;border-radius:1px}

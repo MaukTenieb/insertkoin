@@ -77,6 +77,55 @@
   /* ------------------------------------------------------------------ *
    *  Shelf
    * ------------------------------------------------------------------ */
+  /* 29 nov. 2026 : rubrique HI8 — chaque vidéo tournée au caméscope (base borne-vid, magasin clips) devient une cassette Hi8 */
+  var HI8 = [], hi8Urls = [], hi8Row = null;
+  function hi8Load() {
+    try {
+      var r = global.indexedDB.open("borne-vid", 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore("clips", { keyPath: "id" }); };
+      r.onsuccess = function () {
+        try {
+          var q0 = r.result.transaction("clips").objectStore("clips").getAll();
+          q0.onsuccess = function () {
+            hi8Urls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (_) {} });
+            hi8Urls = [];
+            HI8 = (q0.result || []).filter(function (c) { return c && c.blob && /^video/.test(c.type || c.blob.type || ""); })
+              .sort(function (a, b) { return b.t - a.t; })
+              .map(function (c) { var u = URL.createObjectURL(c.blob); hi8Urls.push(u); return { url: u, label: "Hi8 \u00b7 " + (c.name || "Kamera") }; });
+            if (global.KGVHS && global.KGVHS.setFiles) global.KGVHS.setFiles(HI8);
+            var root = global.document.querySelector("[data-vhs-root]");
+            if (root && hi8Row) renderShelf(root);
+          };
+        } catch (_) {}
+      };
+    } catch (_) {}
+  }
+  try { new global.BroadcastChannel("borne-vid").onmessage = hi8Load; } catch (_) {}
+  try { global.addEventListener("borne-vid", hi8Load); } catch (_) {}
+  function hi8Shelf(row) {
+    hi8Row = row;
+    if (!HI8.length) return;
+    var h = global.document.createElement("div");
+    h.className = "vhs-shelf-rubric vhs-shelf-rubric-hi8";
+    h.textContent = "HI8";
+    row.appendChild(h);
+    HI8.forEach(function (clip, i) {
+      var b = global.document.createElement("button");
+      b.type = "button";
+      b.className = "vhs-tape vhs-tape-k vhs-hi8";
+      b.title = clip.label;
+      var name = global.document.createElement("span");
+      name.className = "vhs-tape-name";
+      name.textContent = clip.label.replace(/^Hi8 \u00b7 /, "");
+      b.appendChild(name);
+      b.addEventListener("click", function () {
+        if (global.KGVHS && global.KGVHS.playFile) global.KGVHS.playFile(i);
+        Array.prototype.forEach.call(row.querySelectorAll(".vhs-tape"), function (el) { el.classList.toggle("is-active", el === b); });
+      });
+      row.appendChild(b);
+    });
+  }
+
   function renderShelf(root, onPick) {
     var L = lib();
     if (!L) return;
@@ -89,7 +138,7 @@
     var allBtn = q(root, "[data-vhs-tape-all]");
     if (!row || !wrap) return;
 
-    var hasTapes = tapes.length > 0;
+    var hasTapes = tapes.length > 0 || HI8.length > 0;
     wrap.hidden = !hasTapes;
     if (empty) empty.hidden = hasTapes;
 
@@ -155,6 +204,7 @@
       row.appendChild(b);
     });
 
+    hi8Shelf(row);
     layoutShelf(row);
 
     if (allBtn) {
@@ -1049,6 +1099,7 @@
       });
     }
     renderShelf(root, onPick); // cache-only first paint if the backend is down
+    setTimeout(hi8Load, 400);
     return true;
   }
 

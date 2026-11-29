@@ -1691,7 +1691,24 @@
     return currentIndex(s);
   }
 
-  window.KGVHS = { open, close, refreshTracks, playByVideoId, volume, step: stepTrack, debug, version: VERSION };
+  /* 29 nov. 2026 (Mauk Tenieb, 16 nov. : « les vidéos du caméscope deviennent des cassettes Hi8 sur l'étagère du magnétoscope ») :
+     les clips de la base borne-vid passent en fichiers locaux du magnétoscope ; une cassette Hi8 les lit à l'écran */
+  function setFiles(files) {
+    const s = state;
+    if (!s || s.destroyed) return 0;
+    normaliseFiles(s, files);
+    renderLists(s);
+    if (s.source === "local" && !s.localFiles.length) setSource(s, "youtube");
+    return s.localFiles.length;
+  }
+  function playFile(index) {
+    const s = state;
+    if (!s || s.destroyed || !s.localFiles.length) return -1;
+    setSource(s, "local");
+    selectLocal(s, index, true);
+    return s.localIndex;
+  }
+  window.KGVHS = { open, close, refreshTracks, playByVideoId, volume, step: stepTrack, debug, version: VERSION, setFiles, playFile };
 
   // Compatibility with the loader contract.
   window.kgVhsOpen = open;
