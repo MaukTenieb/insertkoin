@@ -1,0 +1,13 @@
+REC {
+ "ok": true,
+ "count": 189,
+ "expected": 189,
+ "channel": "Mauk Tenieb",
+ "secs": 2,
+ "steps": "189",
+ "sample": [
+  "krZ274AtymA Mauk Tenieb - Condotta Condottiere 8:15",
+  "iU4mgp0LHGM Mauk Tenieb - Yellow Dragon over Qin (De 21:52",
+  "bb1Ts93QCIg Mauk Tenieb - Esiön (full album) 44:54"
+ ]
+}
