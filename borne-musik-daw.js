@@ -213,7 +213,7 @@ var IC={play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="curre
  open:'<svg viewBox="0 0 24 24"><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6H10l2 2h6.5A1.5 1.5 0 0 1 20 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'};
 var CSS=`
 #bb-panel.mz-on>*:not(#mz):not(.kb-foot){display:none!important}
-html #kg-root #bb-panel.mz-on.mz-on.mz-on.mz-on{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;padding:8px!important;overflow:hidden!important;grid-template-columns:none!important}
+html #kg-root #bb-panel.mz-on.mz-on.mz-on.mz-on:not([style*="display: none"]):not([style*="display:none"]){display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;padding:8px!important;overflow:hidden!important;grid-template-columns:none!important}
 #mz .mzmain{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:6px;min-height:0}
 #mz .mzside{display:flex;flex-direction:column;gap:6px;min-height:0}
 #mz .mzscr{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:3px;background:#080706;box-shadow:inset 0 0 0 1px #000,0 0 0 1px rgba(255,255,255,.05)}

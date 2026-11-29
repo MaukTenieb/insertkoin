@@ -247,7 +247,7 @@
   window.__borneGroup=function(g){var f=FIRST[g];if(!f)return unfold(g);CUR=f;label.textContent=NAME[f];label.classList.remove('on');void label.offsetWidth;label.classList.add('on');launch(f);setTimeout(paintDots,700);};
   window.__borneZap=function(d){swap(d);};window.__borneCur=function(){return CUR;};
   function swap(dir,target,tries){if(!CUR||SWAP&&!tries)return;tries=tries||0;if(tries>=ORDER.length)return;
-    var PAID={chess:1,fi:1,faunarratics:1,bb:1,c4:1,hang:1,mm:1,erratic:1},broke=(parseInt(($('kn')||{}).textContent,10)||0)<1;
+    var PAID={chess:1,fi:1,faunarratics:1,bb:1,c4:1,hang:1,erratic:1},broke=(parseInt(($('kn')||{}).textContent,10)||0)<1;
     var LIST=ORDER;GRP.forEach(function(G){if(G.indexOf(CUR)>=0&&G.length>1)LIST=G;});if(tries>=LIST.length)return;
     var i=LIST.indexOf(CUR),g=target;if(!g){for(var n=1;n<=LIST.length;n++){var c=LIST[(i+dir*n+LIST.length*n)%LIST.length];if(!(broke&&PAID[c])){g=c;break;}}}if(!g||g===CUR)return;SWAP=true;
     glass.classList.remove('b-snow');void glass.offsetWidth;glass.classList.add('b-snow');label.textContent=NAME[g];label.classList.remove('on');void label.offsetWidth;label.classList.add('on');
@@ -396,12 +396,12 @@
     document.documentElement.style.setProperty('--p2h',Math.max(48,Math.round(h*.093))+'px');}
   plantSize();addEventListener('resize',plantSize);try{new ResizeObserver(plantSize).observe(document.querySelector('.wrap'));}catch(_){}setTimeout(plantSize,1500);
 
-  /* ---------- Échap vaut Baku Boom, partout, même dans les programmes en cadre ; un programme qui s'en sert d'abord (fermer un tiroir, quitter une partie d'échecs) garde la main ---------- */
-  function escHome(e){if(e.key!=='Escape'||e.defaultPrevented)return;if(document.querySelector('.b-full')||document.pointerLockElement)return;
+  /* ---------- Échap vaut Baku Boom, partout, même dans les programmes en cadre ; un programme qui s'en sert d'abord (fermer un tiroir, une fenêtre de dialogue, quitter une partie d'échecs) garde la main ---------- */
+  function escHome(e){if(e.key!=='Escape'||e.defaultPrevented||document.querySelector('dialog[open]'))return;if(document.querySelector('.b-full')||document.pointerLockElement)return;
     var open=function(id){var x=$(id);return x&&x.classList.contains('open');};if(open('chess')||open('mem'))return;
     if(document.body.className.indexOf('on-home')>=0){fold();return;}e.preventDefault();bb.click();}
   addEventListener('keydown',escHome);
-  function hookFrame(f){if(f.__esc)return;f.__esc=1;var on=function(){try{var w=f.contentWindow,d=w.document;w.addEventListener('keydown',function(e){if(e.key==='Escape')setTimeout(function(){escHome(e);},0);if(e.key==='PageUp'||e.key==='PageDown')navKey(e);});
+  function hookFrame(f){if(f.__esc)return;f.__esc=1;var on=function(){try{var w=f.contentWindow,d=w.document;w.addEventListener('keydown',function(e){if(e.key==='Escape'){var dlg=d.querySelector('dialog[open]');setTimeout(function(){if(!dlg)escHome(e);},0);}if(e.key==='PageUp'||e.key==='PageDown')navKey(e);});
       var f0=null;w.addEventListener('pointerdown',function(e){f0=[e.clientX,e.clientY];},true);w.addEventListener('pointermove',function(e){if(f0)tilt(clamp((e.clientX-f0[0])/70),clamp((e.clientY-f0[1])/70));},true);
       w.addEventListener('pointerup',function(){f0=null;tilt(0,0);},true);w.addEventListener('keydown',function(e){if(KX[e.key]!=null||KY[e.key]!=null){held[e.key]=1;fromKeys();}},true);w.addEventListener('keyup',function(e){if(held[e.key]){delete held[e.key];fromKeys();}},true);
       [].forEach.call(d.querySelectorAll('iframe'),hookFrame);new MutationObserver(function(){[].forEach.call(d.querySelectorAll('iframe'),hookFrame);}).observe(d.documentElement,{childList:true,subtree:true});
