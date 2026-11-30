@@ -1760,7 +1760,9 @@ saveKoins();
 
 /* ---- Navigation ---- */
 let cfSrc='',cfWatch=null;
-function goHome(){window.__borneHome&&window.__borneHome();letGo();clearInterval(cfWatch);if(window.KG)KG.close();G=null;show('home');}
+function goHome(){window.__borneHome&&window.__borneHome();letGo();clearInterval(cfWatch);if(window.KG)KG.close();G=null;
+/* 30 nov. 2026 (Mauk Tenieb) : Baku Boom interrompt KorhoBot — le calque du jeu se décharge (combat, son et rendu 3D arrêtés) au retour dans la Borne */
+if(/\/kabine\//.test(cfSrc)){$('cf').src='about:blank';cfSrc='';}show('home');}
 window.__ik={go:k=>go(k),goHome:()=>goHome(),openCalque:(a,b,c,d)=>openCalque(a,b,c,d),openGame:(k,t)=>openGame(k,t),boom:cb=>boom(cb),ac:()=>ac(),tone:(...a)=>tone(...a),burst:(...a)=>burst(...a),lang:()=>LANG};
 $('brand').onclick=goHome;$('refresh').onclick=()=>{location.reload();};
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
