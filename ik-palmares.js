@@ -35,7 +35,7 @@
       var w=new Worker(URL.createObjectURL(new Blob(["importScripts('"+src+"');onmessage=function(m){postMessage(NostrTools.nip13.minePow(m.data,"+bits+"));};"],{type:'text/javascript'})));
       w.onmessage=function(m){w.terminate();ok(m.data);};w.onerror=function(){w.terminate();ok(here());};w.postMessage(t);}catch(e){ok(here());}});}
   function sign(t,sk,bits){t.pubkey=NT.getPublicKey(sk);return mine(t,bits).then(function(m){return NT.finalizeEvent({kind:m.kind,created_at:m.created_at,content:m.content,tags:m.tags},sk);});}
-  /* the proof grows with the rank the result takes (R.LADDER): about 4 s for the ten, 16 s for the podium */
+  /* the proof grows with the rank the result takes (R.LADDER): about 2 s for the ten, twice that for the podium (8 and 16 s on an entry-level phone) */
   function send(game,e,bits){var sk=key();return sign({kind:R.KIND,created_at:Math.floor(Date.now()/1000),content:'',
       tags:[['d',R.TAG+':'+game+':'+e.run],['t',R.TAG],['game',game],['ini',e.ini],['a',String(e.a)],['b',String(e.b)]]},sk,bits).then(function(ev){
     var pool=new NT.SimplePool();return Promise.allSettled(pool.publish(R.RELAYS,ev)).then(function(){try{pool.close(R.RELAYS);}catch(x){}return R.entry(ev);});});}

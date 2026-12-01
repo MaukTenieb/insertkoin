@@ -23,10 +23,10 @@
     /* from 31 October 2026, each entry and each card carries a proof of work (NIP-13): its id starts with 16 zero bits,
        about 65,000 tries, a second or so in a browser, a cost multiplied for anyone who forges by the thousand */
     POW: 16, POW_SINCE: 1793404800,
-    /* from 1 December 2026 (17 h, Paris), the work grows with the rank it buys: 18 bits for the ten (about 4 s),
-       20 bits for the podium (about 16 s). An entry places at the best rank its work pays for: a podium score
+    /* from 1 December 2026 (17 h, Paris), the work grows with the rank it buys: 18 bits for the ten (about 2 s on a computer,
+       8 s on an entry-level phone), 19 bits for the podium (twice that). Measured in Chrome on 1 December 2026. An entry places at the best rank its work pays for: a podium score
        with 18 bits takes the 4th place. Entries sent before that hour keep their places. */
-    LADDER: [[3, 20], [10, 18]], LADDER_SINCE: 1796140800,
+    LADDER: [[3, 19], [10, 18]], LADDER_SINCE: 1796140800,
     need: function (rank) { for (var i = 0; i < P.LADDER.length; i++) if (rank <= P.LADDER[i][0]) return P.LADDER[i][1]; return P.POW; },
     work: function (x) { return x.w == null ? 256 : x.w; },
     bits: function (id) { var n = 0; for (var i = 0; i < 64; i++) { var v = parseInt(id[i], 16); if (isNaN(v)) return 0; if (v === 0) { n += 4; continue; } n += v < 2 ? 3 : v < 4 ? 2 : v < 8 ? 1 : 0; break; } return n; },
