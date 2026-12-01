@@ -23,6 +23,12 @@
     /* from 31 October 2026, each entry and each card carries a proof of work (NIP-13): its id starts with 16 zero bits,
        about 65,000 tries, a second or so in a browser, a cost multiplied for anyone who forges by the thousand */
     POW: 16, POW_SINCE: 1793404800,
+    /* from 1 December 2026 (17 h, Paris), the work grows with the rank it buys: 18 bits for the ten (about 4 s),
+       20 bits for the podium (about 16 s). An entry places at the best rank its work pays for: a podium score
+       with 18 bits takes the 4th place. Entries sent before that hour keep their places. */
+    LADDER: [[3, 20], [10, 18]], LADDER_SINCE: 1796140800,
+    need: function (rank) { for (var i = 0; i < P.LADDER.length; i++) if (rank <= P.LADDER[i][0]) return P.LADDER[i][1]; return P.POW; },
+    work: function (x) { return x.w == null ? 256 : x.w; },
     bits: function (id) { var n = 0; for (var i = 0; i < 64; i++) { var v = parseInt(id[i], 16); if (isNaN(v)) return 0; if (v === 0) { n += 4; continue; } n += v < 2 ? 3 : v < 4 ? 2 : v < 8 ? 1 : 0; break; } return n; },
     worked: function (e) { return e.created_at < P.POW_SINCE || (typeof e.id === 'string' && P.bits(e.id) >= P.POW); },
     GAMES: {
@@ -37,16 +43,30 @@
       if (!G || d.indexOf(P.TAG + ':' + g + ':') !== 0) return null;
       var ini = String(P.tag(e, 'ini') || '').toUpperCase(), a = +P.tag(e, 'a'), b = +P.tag(e, 'b');
       if (!/^[A-Z0-9]{3}$/.test(ini) || !isFinite(a) || !isFinite(b) || a !== Math.floor(a) || b !== Math.floor(b) || !G.ok(a, b)) return null;
-      return { game: g, ini: ini, a: a, b: b, t: e.created_at, who: e.pubkey, run: d };
+      return { game: g, ini: ini, a: a, b: b, t: e.created_at, who: e.pubkey, run: d, w: e.created_at < P.LADDER_SINCE ? 256 : P.bits(e.id) };
     },
-    /* the ten of one game: one line per run (its last state), at most three lines per key */
+    /* the ten of one game: one line per run (its last state), at most three lines per key;
+       rank by rank, the best entry whose work pays for that rank (LADDER) */
     top: function (entries, game) {
-      var G = P.GAMES[game], byRun = {}, out = [], per = {};
+      var G = P.GAMES[game], byRun = {}, out = [], per = {}, used = [];
       entries.forEach(function (x) { if (x && x.game === game) { var o = byRun[x.who + '|' + x.run]; if (!o || x.t > o.t) byRun[x.who + '|' + x.run] = x; } });
-      Object.keys(byRun).map(function (k) { return byRun[k]; })
-        .sort(function (x, y) { return G.better(y, x) || x.t - y.t; })
-        .forEach(function (x) { per[x.who] = (per[x.who] || 0) + 1; if (per[x.who] <= 3 && out.length < 10) out.push(x); });
+      var list = Object.keys(byRun).map(function (k) { return byRun[k]; })
+        .sort(function (x, y) { return G.better(y, x) || x.t - y.t; });
+      for (var rank = 1; rank <= 10 && out.length === rank - 1; rank++) {
+        for (var i = 0; i < list.length; i++) {
+          var x = list[i];
+          if (used[i] || (per[x.who] || 0) >= 3 || P.work(x) < P.need(rank)) continue;
+          used[i] = 1; per[x.who] = (per[x.who] || 0) + 1; out.push(x); break;
+        }
+      }
       return out;
+    },
+    /* the rank a new result would take, so the arcade works out the matching proof */
+    rankOf: function (game, a, b, t) {
+      var me = { game: game, ini: 'AAA', a: a, b: b, t: 4e9, who: '~', run: '~', w: 256 };
+      var r = P.top((t || []).map(function (x) { return Object.assign({ game: game }, x); }).concat([me]), game);
+      for (var i = 0; i < r.length; i++) if (r[i] === me) return i + 1;
+      return 10;
     },
     enters: function (game, a, b, t) { if (a <= 0) return false; if (!t || t.length < 10) return true; return P.GAMES[game].better({ a: a, b: b }, t[t.length - 1]) > 0; },
 

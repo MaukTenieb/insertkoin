@@ -30,7 +30,7 @@ let old = {}; try { old = JSON.parse(readFileSync(OUT, 'utf8')); } catch {}
 const out = { updated: new Date().toISOString().slice(0, 16) + 'Z', relays: Object.fromEntries(reached) };
 for (const g of Object.keys(R.GAMES)) {
   const prev = (old[g] || []).map((x) => ({ game: g, ...x }));     // an entry a relay dropped stays in the ten
-  out[g] = R.top(prev.concat(entries), g).map(({ ini, a, b, t, who, run }) => ({ ini, a, b, t, who, run }));
+  out[g] = R.top(prev.concat(entries), g).map(({ ini, a, b, t, who, run, w }) => (w == null || w >= 256 ? { ini, a, b, t, who, run } : { ini, a, b, t, who, run, w }));
 }
 // first event of each key, kept from run to run: the pace rule of the HALL OF KAVE reads it
 out.first = { ...(old.first || {}) };
