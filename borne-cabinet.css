@@ -1431,3 +1431,6 @@ html.borne:not([data-prog]):not(#k1):not(#k2):not(#k3) #home .b-panel{perspectiv
 html.borne:not([data-prog]):not(#k1):not(#k2):not(#k3) #home .b-panel>.b-row1,html.borne:not([data-prog]):not(#k1):not(#k2):not(#k3) #home .b-panel>.b-row2,html.borne:not([data-prog]):not(#k1):not(#k2):not(#k3) #home .b-panel>.b-plate{transform:rotateX(18deg)!important}
 html.borne .b-panel .cabinets,html.borne .b-panel .b-sub,html.borne .b-plate,html.borne .b-row2 .menu,html.borne .b-row2{perspective:none!important}
 /* 22 nov. 2026 (Mauk Tenieb) : « MiniTale » trop gros pour la touche de la console (8 px au téléphone couché) : cette touche garde 3615, sur tous les formats */
+
+/* dé unique (de.js, 1er déc. 2026) : faces dessinées par data-d */
+.b-face,.b-die span{color:transparent!important;text-shadow:none!important;background:var(--de-face) center/contain no-repeat;display:inline-block;min-width:1em;min-height:1em}
