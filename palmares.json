@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-20T13:26Z",
+ "updated": "2026-12-25T19:53Z",
  "relays": {
   "wss://relay.damus.io": 0,
-  "wss://nos.lol": 51,
-  "wss://relay.primal.net": 57,
-  "wss://nostr.mom": 5
+  "wss://nos.lol": 52,
+  "wss://relay.primal.net": 58,
+  "wss://nostr.mom": 6
  },
  "korong": [
   {
@@ -124,7 +124,8 @@
   "c9a88729b2865d7d29ac779f55ffb6629f57f6bdbc41559cbdba65bbfcaf9a24": 1794102128,
   "8a8a1d91275e3657badc5e152a4fe159b110d18fef416997aa1e1b4d469404c0": 1794170397,
   "6d29f421383fa0487a4c5fd05f90014d03562ca45f293dd6ee8e0a40ae7d3c4b": 1797013738,
-  "58658459148e3484c9b8976a6afbcb2324db387c7d783013b0b65fc77dee1d80": 1797762760
+  "58658459148e3484c9b8976a6afbcb2324db387c7d783013b0b65fc77dee1d80": 1797762760,
+  "bec1e6ea095c4b5b14c5728fe8d1cae7532b6b1a3b898c18c44718bee9188da1": 1798218393
  },
  "kave": [
   {
