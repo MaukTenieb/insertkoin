@@ -285,3 +285,9 @@ html.borne:not(#r1):not(#r2) .b-dot.pic{flex:0 1 auto;width:clamp(36px,min(12.6v
 html.borne:not(#r1):not(#r2) .b-dot.pic svg{width:clamp(24px,4vmin,40px);height:clamp(24px,4vmin,40px)}
 html.borne:not(#r1):not(#r2) .b-dot.pic:hover{color:#ffe9bd}
 html.borne:not(#r1):not(#r2) .b-dot.pic.on{color:#ffe08a}
+
+/* 29 déc. 2026 : au score de Korong!, le nom du Mask s'affiche entier sur tout écran (« PLAGUE OF JUSTINIAN », le plus long, était coupé) */
+html.borne #game .score .who:not(#r1){max-width:none;overflow:visible;text-overflow:clip;letter-spacing:.05em;font-family:"Barlow Semi Condensed","DM Mono",sans-serif}
+/* même règle pour la carte d'annonce : le nom se règle sur la table, jamais plus large qu'elle */
+html.borne #game #stage:not(#r1){container-type:inline-size}
+html.borne #game #mName:not(#r1){font-size:clamp(9px,4.6cqw,34px)!important;white-space:nowrap;letter-spacing:0!important}
