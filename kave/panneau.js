@@ -90,7 +90,11 @@ LG.addEventListener('click',function(){try{localStorage.setItem('ik.lang',lang==
 /* le lecteur du Motel Sound */
 var want={panel:false,tv:false},user=false,pl=null,ready=false,ids=null,vol=100,muted=false,title='',ORD=null,pend=null;
 try{want.panel=localStorage.getItem('ik.motel')==='1'}catch(e){}
-function list(cb){if(ids)return cb(ids);fetch(HALL+'index.html').then(function(r){return r.text()}).then(function(t){var m=/var JUKE_TRACKS=(\[.*?\]);/.exec(t);try{var a=m?JSON.parse(m[1]):[];ids=a.map(function(x){return x.id});ids.T={};a.forEach(function(x){ids.T[x.id]=x.t})}catch(e){ids=[]}cb(ids)}).catch(function(){ids=[];cb(ids)})}
+/* 29 déc. 2026 : le tirage des 99 morceaux de la visite, le même que dans index.html (clé ik.juke) */
+function tirage(a){var K=14,x=a.length-99;if(x<=0)return a;var o=null;try{o=JSON.parse(sessionStorage.getItem('ik.juke'))}catch(e){}
+  if(!Array.isArray(o)||o.length!==x||!o.every(function(i){return a.slice(K).some(function(t){return t.id===i})})){var r=a.slice(K).map(function(t){return t.id});o=[];while(o.length<x)o.push(r.splice(Math.floor(Math.random()*r.length),1)[0]);try{sessionStorage.setItem('ik.juke',JSON.stringify(o))}catch(e){}}
+  return a.filter(function(t){return o.indexOf(t.id)<0})}
+function list(cb){if(ids)return cb(ids);fetch(HALL+'index.html').then(function(r){return r.text()}).then(function(t){var m=/var JUKE_TRACKS=(\[.*?\]);/.exec(t);try{var a=tirage(m?JSON.parse(m[1]):[]);ids=a.map(function(x){return x.id});ids.T={};a.forEach(function(x){ids.T[x.id]=x.t})}catch(e){ids=[]}cb(ids)}).catch(function(){ids=[];cb(ids)})}
 function make(a){var d=document.createElement('div');d.id='ikp-yt';d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;left:-9999px;top:0;width:160px;height:90px';document.body.appendChild(d);
  var o=a.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=o[i];o[i]=o[j];o[j]=t}ORD=o;
  function go(){pl=new YT.Player('ikp-yt',{height:'90',width:'160',host:'https://www.youtube-nocookie.com',playerVars:{autoplay:1,controls:0,playsinline:1,rel:0},
