@@ -1,9 +1,7 @@
-# CURATORS: every day at 9:19 UTC, the VHS deck gets the cassettes of MaukTenieb/curators when they changed.
+# CURATORS: started by hand, after a watch: the VHS deck gets the cassettes of MaukTenieb/curators when they changed.
 name: curators
 
 on:
-  schedule:
-    - cron: "19 9 * * *"   # every day, 9:19 UTC: the Monday watch, and any extra run of the curators repo
   workflow_dispatch:
 
 permissions:

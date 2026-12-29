@@ -50,7 +50,7 @@
 
 ## Cassettes, scores, method
 - [Korhogo Kuration](https://mauktenieb.github.io/insertkoin/kuration.html): the visitors' cassettes, made with the heart key of the VHS deck; one page per cassette, short addresses mauktenieb.github.io/k/<12 hex>.
-- [Curators](https://mauktenieb.github.io/curators/): music put forward by eight curators, ranked and pressed onto the CURATORS cassettes of the VHS deck every Monday.
+- [Curators](https://mauktenieb.github.io/curators/): music put forward by eight curators, ranked and pressed onto the CURATORS cassettes of the VHS deck.
 - Hall of Kave: the twenty best players of all the games (points of every game plus Koins earned), in the 3615; rules in [PALMARES.md](https://github.com/MaukTenieb/insertkoin/blob/main/PALMARES.md).
 - [Method](https://github.com/MaukTenieb/method): the build guide of Insert Koin and its repos.
 

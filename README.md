@@ -129,7 +129,7 @@ A second row of the shelf, CURATORS, offers compilations of other artists' music
 
 A CURATORS cassette offers CSV, JSON, XLSX, TXT and MD exports by criteria (genre, date, Republican date, selection rule, ranking order, tracks, YouTube links) and YOUTUBE, which opens the cassette as YouTube playlists of 50 videos, YouTube's limit. File names follow the Republican calendar: `29-vendemiaire-235_curators_001.json`.
 
-The cassettes come from [Curators](https://github.com/MaukTenieb/curators) (page: https://mauktenieb.github.io/curators/): every Monday a watch reads the curators' public sources, ranks the artists (number of curators, then best rank in Rate Your Music's top 10,000, then number of mentions) and writes `kg-vhs-curations.js`; the workflow `curators` copies that file here. The deck loads it when the VHS cabinet opens.
+The cassettes come from [Curators](https://github.com/MaukTenieb/curators) (page: https://mauktenieb.github.io/curators/): a watch, started by hand, reads the curators' public sources, ranks the artists (number of curators, then best rank in Rate Your Music's top 10,000, then number of mentions) and writes `kg-vhs-curations.js`; the workflow `curators` copies that file here. The deck loads it when the VHS cabinet opens.
 
 ## FaunaTor and Tor
 
@@ -176,7 +176,7 @@ Every file is at the top level; the folders are `kave/`, `tor/`, `notes/`, `tool
 | `kg-hang-ja.json` | Akasztófa's stanzas |
 | `kg-*` | the Korhogo games, loaded on demand (`kg-loader.js`, `kg-core.*`, `kg-chess.*`, `kg-erratic.*`, `kg-faunarratics.*`, `kg-katabatik.*`, `kg-kapture.*`); `kg-faces.json` their portraits |
 | `kg-vhs.*`, `kg-vhs-library.js`, `kg-vhs-recorder.js`, `kg-vhs-scrape.js` | VHS: the deck, the cassette library, the shelf and REC bay, the in-page recorder |
-| `kg-vhs-curations.js` | VHS: the CURATORS cassettes, copied every day from [Curators](https://github.com/MaukTenieb/curators) |
+| `kg-vhs-curations.js` | VHS: the CURATORS cassettes, copied by hand from [Curators](https://github.com/MaukTenieb/curators) |
 | `font-permanent-marker-latin-400-normal.woff2` | the marker of the CURATORS labels (Permanent Marker, Font Diner, Apache License 2.0) |
 | `ik-kuration.js`, `kuration.html` | Korhogo Kuration: the visitors' cassettes and their pages |
 | `palmares-rules.js`, `ik-palmares.js`, `palmares.json`, `tools/palmares.mjs`, `PALMARES.md` | palmarès and Hall of Kave: rules, arcade client, the hourly list, the routine, the method |
@@ -196,7 +196,7 @@ Every file is at the top level; the folders are `kave/`, `tor/`, `notes/`, `tool
 - `faunator-tor.yml`: builds the two Tor clients and commits them.
 - `tor-consensus.yml`: refreshes the Tor consensus in `tor/` twice a day.
 - `palmares.yml`: every hour, reads the palmarès and the Hall of Kave cards on the Nostr relays and rewrites `palmares.json`.
-- `curators.yml`: every day at 9:19 UTC, copies the CURATORS cassettes from MaukTenieb/curators.
+- `curators.yml`: started by hand, copies the CURATORS cassettes from MaukTenieb/curators.
 - `korhodesk.yml`, `korhodesk-ln.yml`, `korhodesk-cle.yml`: the reception (numbered keys, Lightning payments, its key).
 - `controle-borne.yml`: at every push, checks the cabinet on six screen formats.
 - `vhs-probe.yml`: runs a real browser against the live site (every cabinet, desktop, French, phone upright and on its side, a real REC) and writes the result to the `probe-results` branch. Run it from Actions → vhs-probe → Run workflow.
