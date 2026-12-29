@@ -14,8 +14,9 @@ jobs:
       - name: Horodatage OpenTimestamps (blockchain Bitcoin)
         run: |
           pip install --quiet opentimestamps-client
-          R=$(cut -c1-16 kave/korhodesk/root.txt)
           mkdir -p kave/korhodesk/ots
+          [ -f kave/korhodesk/root.txt ] || { echo "Registre vide : rien à horodater"; exit 0; }
+          R=$(cut -c1-16 kave/korhodesk/root.txt)
           if [ ! -f "kave/korhodesk/ots/$R.ots" ]; then
             cp kave/korhodesk/root.txt "kave/korhodesk/ots/$R.txt"
             ots stamp "kave/korhodesk/ots/$R.txt"
