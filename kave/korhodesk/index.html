@@ -269,9 +269,9 @@ const LAYOUT={
 // crochets du tableau (px de rack.webp 852×692)
 const HX=[62,136,208,282,355,428,500,572,646,718,791],HY=[58,128,200,271,345,414,483,549,612];
 const T={
- en:{clear:'',hint:'Paste in the PayPal note',lnhint:'⚡',keep:'Your room code, kept in this browser:',until:'Until',eur:'Paid',
+ en:{clear:'',hint:'Paste in the PayPal note',lnhint:'⚡',lnwait:'Key: today or tomorrow',keep:'Your room code, kept in this browser:',until:'Until',eur:'Paid',
   n:'Key',nm:'Name',tg:'Tag',paid:'PAID',tier:'Kalabass',since:'Since',who:'Postulant',rh:'Rhythm',m:'monthly',o:'once',anon:'—',ok:'SIGNED',bad:'UNSIGNED',st:'Status',live:'Postulant (pre-Krew)',ans:'Answer',q:'Your question · where to reach you',past:'archived'},
- fr:{clear:'',hint:'À coller dans la note PayPal',lnhint:'⚡',keep:'Votre code de chambre, gardé dans ce navigateur :',until:'Jusqu’au',eur:'Versé',
+ fr:{clear:'',hint:'À coller dans la note PayPal',lnhint:'⚡',lnwait:'Clé : aujourd’hui ou demain',keep:'Votre code de chambre, gardé dans ce navigateur :',until:'Jusqu’au',eur:'Versé',
   n:'Clé',nm:'Nom',tg:'Étiquette',paid:'VERSÉ',tier:'Kalabass',since:'Depuis',who:'Postulant',rh:'Rythme',m:'mensuel',o:'une fois',anon:'—',ok:'SIGNÉE',bad:'NON SIGNÉE',st:'État',live:'Postulant (pre-Krew)',ans:'Réponse',q:'Your question · where to reach you',past:'archivée'}
 };
 let lang=(()=>{try{return localStorage.getItem('ik.lang')==='fr'?'fr':'en'}catch(e){return 'en'}})();
@@ -343,7 +343,7 @@ async function lightning(d,name=''){
     $('#ntag').textContent=tag;$('#ncode').textContent=t.keep+' '+code;
     const qr=qrcode(0,'L');qr.addData(inv.pr.toUpperCase(),'Alphanumeric');qr.make();
     q.classList.remove('wait');$('#nln').classList.add('poll');q.innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});q.href='lightning:'+inv.pr;
-    $('#nhint').textContent=t.lnhint+' · '+Math.round(msat/1000).toLocaleString()+' sats';
+    $('#nhint').textContent=t.lnhint+' · '+Math.round(msat/1000).toLocaleString()+' sats · '+t.lnwait;
     $('#ncopy').onclick=()=>{cp(inv.pr);click();ok($('#ncopy'))};
     const t0=Date.now();
     while(run===LNP&&Date.now()-t0<72e5){await new Promise(r=>setTimeout(r,3e4));
