@@ -291,3 +291,5 @@ html.borne #game .score .who:not(#r1){max-width:none;overflow:visible;text-overf
 /* même règle pour la carte d'annonce : le nom se règle sur la table, jamais plus large qu'elle */
 html.borne #game #stage:not(#r1){container-type:inline-size}
 html.borne #game #mName:not(#r1){font-size:clamp(9px,4.6cqw,34px)!important;white-space:nowrap;letter-spacing:0!important}
+/* 29 déc. 2026, 23 h 25 (Mauk Tenieb : « enlever la plante et la Kamera de l'écran de jeu Kabine ») : programme ouvert, le toit (plante, Kamera) reste invisible sans dépendre de l'animation de repli ; la mini-barre demeure */
+html.borne[data-prog] .b-roof,html.borne[data-prog] .b-roof *,html.borne:has(body.on-calque) .b-roof,html.borne:has(body.on-calque) .b-roof *{visibility:hidden!important}
