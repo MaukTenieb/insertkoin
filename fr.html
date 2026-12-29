@@ -1128,10 +1128,8 @@ function buildLobby(){roomLoad();const l0=$('lobby');let lb=l0.querySelector('.l
   const order=R.map((r,i)=>i).sort((a,b)=>{const A=R[a].box,B=R[b].box;return (B[2]-B[0])*(B[3]-B[1])-(A[2]-A[0])*(A[3]-A[1]);});
   for(const i of order){const r=R[i],[x0,y0,x1,y1]=r.box,b=document.createElement('button');b.type='button';b.className='spot'+(beaten.includes(r.id)?' won':'');b.setAttribute('aria-label',r.name);b.style.setProperty('--c',r.glow);
     Object.assign(b.style,{left:x0/12+'%',top:y0/8.96+'%',width:(x1-x0)/12+'%',height:(y1-y0)/8.96+'%'});
-    const tg=document.createElement('span');tg.className='tag';tg.textContent=r.name;b.appendChild(tg);
-    const say=()=>{$('tally').textContent='N° '+String(r.n).padStart(2,'0')+' · '+r.name.toUpperCase()+(beaten.includes(r.id)?' ✓':'');$('tally').style.color=r.glow;};b.onmouseenter=say;b.onfocus=say;b.onmouseleave=()=>{$('tally').style.color='';$('tally').textContent=beaten.length?`${tr('beaten')} ${beaten.length} / ${R.length}`:'';};
-    b.onpointerdown=e=>{b._touch=e.pointerType==='touch';say();};
-    b.onclick=()=>{const z=lobbyZ();if(b._touch&&z>1&&!b.classList.contains('armed')){lobbyArm(b,z,(x0+x1)/24,(y0+y1)/17.92);say();return;}lobbyOut();pickGuest(i);};lb.appendChild(b);}
+    /* 29 déc. 2026 (Mauk Tenieb : « arrêter de nommer les personnages […] inutile, bavard ») : zéro nom sur le tableau ; un Mask touché, la partie part */
+    b.onclick=()=>{lobbyOut();pickGuest(i);};lb.appendChild(b);}
   $('tally').textContent=beaten.length?`${tr('beaten')} ${beaten.length} / ${R.length}`:'';}
 
 /* ---------- the motel room (static) ---------- */
@@ -1873,6 +1871,8 @@ function saveRun(){try{RUN?localStorage.setItem('ik.run',JSON.stringify(RUN)):lo
 function loadRun(){try{const r=JSON.parse(localStorage.getItem('ik.run')||'null');if(r&&Array.isArray(r.order)&&r.order.length===18)return r;}catch(e){}return null;}
 function playRun(){saveRun();const id=RUN.order[RUN.idx];startMatch(R.findIndex(r=>r.id===id),RUN.idx);}
 function pickGuest(i){if(!kOwe())return;RUN=null;startMatch(i,null);KDUE=G;}
+/* 29 déc. 2026 (Mauk Tenieb : « On clique sur le picto de Korong et ça se démerde ») : le pictogramme lance la partie, contre un Mask encore debout tiré au hasard, jamais le dernier affronté */
+window.__ikKorong=function(){if(G&&$('game').hidden===false)return;let l='';try{l=sessionStorage.getItem('ik.kvs')||'';}catch(e){}let p=R.filter(r=>r.id!==l&&!beaten.includes(r.id));if(!p.length)p=R.filter(r=>r.id!==l);const r=p[Math.floor(Math.random()*p.length)];try{sessionStorage.setItem('ik.kvs',r.id);}catch(e){}lobbyOut();pickGuest(R.indexOf(r));};
 /* 26 nov. (Mauk Tenieb : « le bouton Korong! qui pointe vers le bon jeu ») : ?p=puck&vs=<Mask> ouvre Korong! en duel contre ce Mask (bouton KORONG! des fiches de la Fauna) */(function(){const m=/[?&]vs=([a-z0-9_]+)/.exec(location.search);if(!m)return;let n=0;const t=setInterval(()=>{const i=R.findIndex(r=>r.id===m[1]),l=document.getElementById('lobby');if(++n>120||i<0){clearInterval(t);return;}if(l&&l.querySelector('.spot')&&getComputedStyle(l).display!=='none'&&l.offsetParent!==null){clearInterval(t);lobbyOut();pickGuest(i);}},250);})();
 /* palmarès of the run: Masks beaten, then goals let in over the whole run (continues included) */
 function palmKorong(won){const P=$('palm');if(P)P.innerHTML='';if(!window.IKP)return;

@@ -274,3 +274,14 @@ html.borne[data-r-jeu][data-prog]:not(#r1):not(#r2) .b-bezel .b-bezelfoot{
 /* 1er nov. : les points des programmes restent au-dessus du pied d'écran fixe, au doigt comme à la souris (plainte de Mauk Tenieb, 04:46) */
 html.borne[data-prog] .b-dots{position:relative;z-index:72;pointer-events:none;width:fit-content;max-width:100%;contain:none;margin-inline:auto}
 html.borne[data-prog] .b-dots>*{pointer-events:auto}
+
+/* ---------- 29 déc. 2026 (Mauk Tenieb : « l'écriture des titres sur les boutons […] en toutes circonstances et lisible, et suffisant, et proportionné ») ----------
+   Le titre se règle sur sa touche, jamais sur la fenêtre : trois quarts de la largeur, quelle que soit la touche. */
+html.borne .b-panel .cab:is(.b-group,.tel) .hit:not(#r1):not(#r2){container-type:size}
+html.borne .b-panel .cab.b-group .hit b:not(#r1):not(#r2){font-size:clamp(14px,min(23cqw,46cqh),64px)!important;letter-spacing:.02em!important;line-height:1!important;white-space:nowrap;color:#120a04!important;text-shadow:0 1px 0 rgba(255,255,255,.55),0 0 7px rgba(255,240,210,.5)!important}
+html.borne .b-panel .cab.tel .hit b:not(#r1):not(#r2){font-size:clamp(12px,min(18cqw,38cqh),52px)!important;letter-spacing:0!important;line-height:1!important;white-space:nowrap;color:#120a04!important}
+/* la rangée des programmes : des pictogrammes qu'on voit, à la mesure de l'écran, tous dans la largeur */
+html.borne:not(#r1):not(#r2) .b-dot.pic{flex:0 1 auto;width:clamp(36px,min(12.6vw,7vmin + 14px),64px);height:clamp(36px,6.4vmin,56px);min-width:0;color:#c9b996}
+html.borne:not(#r1):not(#r2) .b-dot.pic svg{width:clamp(24px,4vmin,40px);height:clamp(24px,4vmin,40px)}
+html.borne:not(#r1):not(#r2) .b-dot.pic:hover{color:#ffe9bd}
+html.borne:not(#r1):not(#r2) .b-dot.pic.on{color:#ffe08a}
