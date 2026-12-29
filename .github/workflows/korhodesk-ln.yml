@@ -2,6 +2,10 @@ name: KorhoDesk · Lightning
 on:
   schedule:
     - cron: '7,22,37,52 * * * *'
+  # GitHub espace les horaires fréquents (médiane mesurée : 7 h) : la caisse se relève aussi après chaque autre routine
+  workflow_run:
+    workflows: ['palmares', 'FaunaTor consensus', 'curators']
+    types: [completed]
   workflow_dispatch:
     inputs:
       essai:
