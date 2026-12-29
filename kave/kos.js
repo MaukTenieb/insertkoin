@@ -11,6 +11,8 @@ function guess(){var u=navigator.userAgent+' '+(navigator.platform||'');if(/Mac|
 var S={theme:guess(),lang:(function(){try{return localStorage.getItem('ik.lang')==='fr'?'fr':'en'}catch(e){return'en'}})(),wall:-1,wallMode:'',psy:true,psyId:'',pos:{},koins:3,ws:0,view:{}};
 try{var sv=JSON.parse(localStorage.getItem('kos')||'{}');for(var k in sv)S[k]=sv[k];var kk=parseInt(localStorage.getItem('ik.koins'),10);if(kk>=0)S.koins=Math.min(99,kk)}catch(e){}
 /* le psychopompe se tire au hasard à chaque ouverture : le choix du panneau dure jusqu'à la prochaine */delete S.psyPick;S.psyId='';
+/* 29 déc. 2026 (Mauk Tenieb) : psychopompes suspendus dans l'OS, trop envahissants autour des fichiers ; la borne garde les siens. Passer à false les rend au bureau. Le panneau Psychopompes les appelle encore à la main, jusqu'à la prochaine ouverture */
+var PSYSUSPENDU=true;S.psy=!PSYSUSPENDU;
 function save(){try{localStorage.setItem('kos',JSON.stringify(S))}catch(e){}}
 
 /* ---------- textes ---------- */
