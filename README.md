@@ -63,6 +63,8 @@ At rest, the screen of the cabinet shows SkopoRhogo live. The console holds thre
 | **Faunarratik** | A tale built with the Masks. Every block of a Mask's sheet (portrait, stats, formula, appearance, faction, masks, motto, profile, powers, Maskomatics, hexagram, mini-stories, Krewsmatics) is a card to pick; the text blocks lie face down, a tap turns one over and takes it, up to three, and the Mask changes expression. *Show all* turns every card over. *Let the Kerema wrap it* saves the tale as a text file. English only. |
 | **FaunInvaders** | The 18 Masks march and drop bombs; each Mask throws in its own way, after its character: Ts'ui Pên's bomb forks into two paths, one real; Honey Buzzard's stops in mid-air and comes back lower; Hátra Lövés's comes back from the ground; Maiden Call's comes to the player who comes to it. A cleared wave is a win. `?fi=classic` in the address brings back the throws of the first version. |
 | **Katabatik** | The die on the console picks a mini-game, each time another one than the last: Konnect4 (against a Mask), Akasztófa (the Hungarian hangman, on a Hungarian keyboard; a vowel counts with its accents or bare; a win brings a few lines of József Attila or a short unsigned quotation to guess) or Erratik (the memory game, 6 to 18 pairs). |
+| **SkopoRhogo** | The Korhogo Fauna live in an isometric motel room; its arcade cabinet runs Kabine. |
+| **Kabine** / KorhoBot / BotRhogo | A KorhoBot game: you pilot a 55 m robot from its cab against giant monsters, inside a city. One Koin per credit: https://mauktenieb.github.io/kabine/ |
 | **TVCR** | A television on a tape deck: Motel Sound, the CURATORS tapes and your own YouTube tapes. |
 | **Kamera** | The camera and sound recorder (FotoFauna): photo, video and sound, 2K effekts from 44 photo apps, in 13 families. |
 | **Musik** | A sequencer of 15 to 21 steps, the Masks as figurines on a walnut bench, pads, and a turntable for sound and video. |
@@ -149,7 +151,7 @@ FotoFauna, the photo editor of Insert Koin, reproduces the looks of the photo ap
 
 ## Habillages
 
-`kave/` dresses the programs of Insert Koin as four other machines. `kos.html`: KorhogOS, a desktop in four period skins (Windows 95, Mac OS 8, Raspberry Pi, CDE), with icons, Explorer, Notepad, an MS-DOS prompt and a Control Panel. `dvd.html`: the menu of a DVD from the early 2000s, with its language screen, warning, chapters and bonus. `tv.html`: the TV of a motel, its programme guide on channel 1 and its teletext. `videoclub.html`: a video store, its shelf of 32 tapes (the 18 Masks and 14 programs), a tape in hand, face and back, and the TV of the counter. Each program opens the arcade on itself through `?p=`: `https://mauktenieb.github.io/insertkoin/?p=chess` (keys: chess, fi, puck, faunarratics, c4, hang, mm, erratic, fauneye, vhs, photo, bb, diktat, terminal, repo, tor, katabatik, skopo).
+`kave/` dresses the programs of Insert Koin as four other machines. `kos.html`: KorhogOS, a desktop in four period skins (Windows 95, Mac OS 8, Raspberry Pi, CDE), with icons, Explorer, Notepad, an MS-DOS prompt and a Control Panel. `dvd.html`: the menu of a DVD from the early 2000s, with its language screen, warning, chapters and bonus. `tv.html`: the TV of a motel, its programme guide on channel 1 and its teletext. `videoclub.html`: a video store, its shelf of 32 tapes (the 18 Masks and 14 programs), a tape in hand, face and back, and the TV of the counter. Each program opens the arcade on itself through `?p=`: `https://mauktenieb.github.io/insertkoin/?p=chess` (keys: chess, fi, puck, faunarratics, c4, hang, erratic, fauneye, vhs, photo, bb, diktat, terminal, repo, tor, katabatik, skopo).
 
 ## Saved files
 
@@ -174,7 +176,7 @@ Every file is at the top level; the folders are `kave/`, `tor/`, `notes/`, `tool
 | `kg-hang-ja.json` | Akasztófa's stanzas |
 | `kg-*` | the Korhogo games, loaded on demand (`kg-loader.js`, `kg-core.*`, `kg-chess.*`, `kg-erratic.*`, `kg-faunarratics.*`, `kg-katabatik.*`, `kg-kapture.*`); `kg-faces.json` their portraits |
 | `kg-vhs.*`, `kg-vhs-library.js`, `kg-vhs-recorder.js`, `kg-vhs-scrape.js` | VHS: the deck, the cassette library, the shelf and REC bay, the in-page recorder |
-| `kg-vhs-curations.js` | VHS: the CURATORS cassettes, copied every Monday from [Curators](https://github.com/MaukTenieb/curators) |
+| `kg-vhs-curations.js` | VHS: the CURATORS cassettes, copied every day from [Curators](https://github.com/MaukTenieb/curators) |
 | `font-permanent-marker-latin-400-normal.woff2` | the marker of the CURATORS labels (Permanent Marker, Font Diner, Apache License 2.0) |
 | `ik-kuration.js`, `kuration.html` | Korhogo Kuration: the visitors' cassettes and their pages |
 | `palmares-rules.js`, `ik-palmares.js`, `palmares.json`, `tools/palmares.mjs`, `PALMARES.md` | palmarès and Hall of Kave: rules, arcade client, the hourly list, the routine, the method |
@@ -194,7 +196,9 @@ Every file is at the top level; the folders are `kave/`, `tor/`, `notes/`, `tool
 - `faunator-tor.yml`: builds the two Tor clients and commits them.
 - `tor-consensus.yml`: refreshes the Tor consensus in `tor/` twice a day.
 - `palmares.yml`: every hour, reads the palmarès and the Hall of Kave cards on the Nostr relays and rewrites `palmares.json`.
-- `curators.yml`: every Monday at 9:19 UTC, copies the CURATORS cassettes from MaukTenieb/curators.
+- `curators.yml`: every day at 9:19 UTC, copies the CURATORS cassettes from MaukTenieb/curators.
+- `korhodesk.yml`, `korhodesk-ln.yml`, `korhodesk-cle.yml`: the reception (numbered keys, Lightning payments, its key).
+- `controle-borne.yml`: at every push, checks the cabinet on six screen formats.
 - `vhs-probe.yml`: runs a real browser against the live site (every cabinet, desktop, French, phone upright and on its side, a real REC) and writes the result to the `probe-results` branch. Run it from Actions → vhs-probe → Run workflow.
 
 ## Updating
@@ -219,6 +223,8 @@ The notes follow the house prose rules of the method repo ([prose/RULES.md](http
   - Fauna Chess: fairy chess against the Fauna.
   - Faunarratik: a tale built from the sheets of the Masks. Still alpha test.
   - FaunInvaders: the eighteen Masks march and drop bombs, each Mask in its own way.
+  - [SkopoRhogo](https://mauktenieb.github.io/insertkoin/skoporhogo/): the Korhogo Fauna live in an isometric motel room.
+  - [Kabine](https://mauktenieb.github.io/kabine/) / [KorhoBot](https://mauktenieb.github.io/korhobot/) / [BotRhogo](https://mauktenieb.github.io/botrhogo/): a KorhoBot game; the Korhogo Fauna play it on the arcade cabinet of SkopoRhogo. You pilot a 55 m robot from its cab against giant monsters, inside a city.
   - [Kamera](https://mauktenieb.github.io/insertkoin/kamera/): the camera and sound recorder, with 1,998 looks from 2010s photo apps. [VCR](https://mauktenieb.github.io/insertkoin/vcr/) opens either this camera or the TV of the room, drawn at random.
   - [Musik](https://mauktenieb.github.io/insertkoin/musik/) / [Zene](https://mauktenieb.github.io/insertkoin/zene/): a sequencer of 15 to 21 steps, the Masks as figurines on a walnut bench, a turntable for sound and video.
   - [StudioRhogo](https://mauktenieb.github.io/studio/): a 32-track studio that syncs a film to the music.
@@ -226,7 +232,7 @@ The notes follow the house prose rules of the method repo ([prose/RULES.md](http
 
 ## C7H5N3O6's Workshop
 
-The tools of the work: [method](https://github.com/MaukTenieb/method) (how Insert Koin and its repos get built, prose rules), [curators](https://github.com/MaukTenieb/curators), [StudioRhogo](https://github.com/MaukTenieb/studio), [Detour](https://github.com/MaukTenieb/detour), [RepoRhogo](https://github.com/MaukTenieb/reporhogo), [KorhoTube](https://github.com/MaukTenieb/korhotube), [KorhoName](https://github.com/MaukTenieb/Korhoname), [FaunaTor](https://github.com/MaukTenieb/faunator), [TorView](https://github.com/MaukTenieb/torview).
+The tools of the work: [method](https://github.com/MaukTenieb/method) (how Insert Koin and its repos get built, prose rules), [curators](https://github.com/MaukTenieb/curators), [Kabine](https://github.com/MaukTenieb/kabine), [StudioRhogo](https://github.com/MaukTenieb/studio), [Detour](https://github.com/MaukTenieb/detour), [RepoRhogo](https://github.com/MaukTenieb/reporhogo), [KorhoTube](https://github.com/MaukTenieb/korhotube), [KorhoName](https://github.com/MaukTenieb/Korhoname), [FaunaTor](https://github.com/MaukTenieb/faunator), [TorView](https://github.com/MaukTenieb/torview).
 <!-- network:end -->
 
 ---

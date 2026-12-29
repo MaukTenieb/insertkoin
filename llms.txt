@@ -24,6 +24,7 @@
 - KorhogOS: the desktop. https://mauktenieb.github.io/insertkoin/korhogos/
 - Suites: KorhoGame https://mauktenieb.github.io/insertkoin/korhogame/ · FaunEye https://mauktenieb.github.io/insertkoin/fauneye/ · SurFauna https://mauktenieb.github.io/insertkoin/surfauna/
 - Musik, Zene https://mauktenieb.github.io/insertkoin/musik/ · https://mauktenieb.github.io/insertkoin/zene/ · StudioRhogo https://mauktenieb.github.io/studio/ · BakuBook https://mauktenieb.github.io/insertkoin/bakubook/ · SkopoRhogo https://mauktenieb.github.io/insertkoin/skoporhogo/ · Kapture https://mauktenieb.github.io/insertkoin/kapture/
+- Kabine, KorhoBot, BotRhogo: a KorhoBot game on the arcade cabinet of SkopoRhogo; you pilot a 55 m robot from its cab against giant monsters. https://mauktenieb.github.io/kabine/ · https://mauktenieb.github.io/korhobot/ · https://mauktenieb.github.io/botrhogo/
 - MiniTale, one name, one address: https://mauktenieb.github.io/3615/
 - Katabase, Burrows: the presentation of Mauk Tenieb and the Korhogo world. https://mauktenieb.github.io/katabase/ · https://mauktenieb.github.io/burrows/
 
