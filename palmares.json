@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:53Z",
+ "updated": "2027-01-01T17:29Z",
  "relays": {
   "wss://relay.damus.io": 0,
   "wss://nos.lol": 52,
@@ -181,6 +181,24 @@
     "ko": 22
    },
    "pts": 804
+  },
+  {
+   "who": "6d29f421383fa0487a4c5fd05f90014d03562ca45f293dd6ee8e0a40ae7d3c4b",
+   "name": "AAA",
+   "t": 1798809918,
+   "c": {
+    "ka": 0,
+    "kb": 0,
+    "du": 0,
+    "fi": 2530,
+    "cl": 0,
+    "er": 0,
+    "c4": 0,
+    "hg": 0,
+    "mm": 0,
+    "ko": 15
+   },
+   "pts": 253
   },
   {
    "who": "15151a25622743692dc1a75c8b2c74aa8aeb1ec169bcc345ca982c40b173731d",
